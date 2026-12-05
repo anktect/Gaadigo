@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GaadiGo - Vehicle Rental System - Project Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 15mm 18mm 15mm;
+    @bottom-center {
+      content: "GaadiGo - OOP with Java Mini Project  |  Page " counter(page);
+      font-family: Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #666;
+    }
+  }
+  @page :first {
+    @bottom-center { content: none; }
+  }
+  @page wide {
+    size: A4 landscape;
+  }
+  .landscape { page: wide; }
+  h2, h3 { break-after: avoid; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.45;
+    color: #1d1d1d;
+    margin: 0;
+  }
+  h1 {
+    font-size: 18pt;
+    color: #1f3a5f;
+    border-bottom: 2px solid #1f3a5f;
+    padding-bottom: 4px;
+    margin: 0 0 10px 0;
+  }
+  h2 { font-size: 13pt; color: #1f3a5f; margin: 16px 0 6px 0; }
+  h3 { font-size: 11.5pt; color: #333; margin: 12px 0 4px 0; }
+  p { margin: 5px 0 8px 0; }
+  ul, ol { margin: 4px 0 8px 0; padding-left: 22px; }
+  li { margin: 2px 0; }
+  .new-page { break-before: page; }
+  .avoid-break { break-inside: avoid; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9.5pt;
+    background: #f1f3f6;
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.6pt;
+    line-height: 1.35;
+    background: #f5f6f8;
+    border: 1px solid #c9ced6;
+    border-left: 3px solid #1f3a5f;
+    padding: 6px 8px;
+    margin: 4px 0 8px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    break-inside: avoid;
+  }
+  pre.output { border-left-color: #2e7d32; background: #f7faf7; }
+  pre.cmd { border-left-color: #8a5a00; background: #fbf8f2; font-size: 9.5pt; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 6px 0 12px 0;
+    font-size: 10pt;
+  }
+  th, td {
+    border: 1px solid #b8bfc9;
+    padding: 5px 6px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th { background: #1f3a5f; color: #fff; font-weight: 600; }
+  tr { break-inside: avoid; }
+  td pre { margin: 0 0 3px 0; font-size: 8pt; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  tr.total td { font-weight: 700; background: #eef3f9; }
+  .oop-table { table-layout: fixed; }
+  .oop-table td:nth-child(1), .oop-table th:nth-child(1) { width: 13%; font-weight: 600; }
+  .oop-table td:nth-child(2), .oop-table th:nth-child(2) { width: 17%; font-size: 9pt; overflow-wrap: anywhere; }
+  .oop-table td:nth-child(2) code { font-size: 8.5pt; }
+  .oop-table td:nth-child(3), .oop-table th:nth-child(3) { width: 46%; }
+  .oop-table td:nth-child(4), .oop-table th:nth-child(4) { width: 24%; font-size: 9.5pt; }
+  .oop-table td pre { font-size: 7.6pt; }
+  .note {
+    background: #fff8e6;
+    border: 1px solid #e6c46e;
+    padding: 6px 9px;
+    font-size: 10pt;
+    margin: 8px 0;
+  }
+  .figure { text-align: center; margin: 4px 0; }
+  .figure svg { width: 100%; height: auto; }
+  .caption { font-size: 9.5pt; color: #555; text-align: center; margin-top: 2px; }
+  .qa { break-inside: avoid; margin-bottom: 8px; }
+  .qa .q { font-weight: 700; color: #1f3a5f; }
+  .qa .a { margin: 2px 0 0 0; }
+
+  /* Title page */
+  .title-page {
+    height: 255mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .title-page .project { font-size: 40pt; font-weight: 700; color: #1f3a5f; letter-spacing: 1px; }
+  .title-page .sub { font-size: 16pt; color: #333; margin-top: 4px; }
+  .title-page .subject { font-size: 13pt; color: #555; margin-top: 18px; }
+  .title-page table { width: 70%; margin-top: 34px; font-size: 11.5pt; }
+  .title-page td { border: none; border-bottom: 1px solid #ccd; padding: 7px 6px; }
+  .title-page td:first-child { width: 40%; color: #555; }
+</style>
+</head>
+<body>
+
+<!-- ============================ 1. TITLE PAGE ============================ -->
+<div class="title-page">
+  <svg width="170" height="80" viewBox="0 0 170 80" aria-hidden="true">
+    <path d="M15 52 L30 30 Q34 24 42 24 L112 24 Q120 24 126 30 L142 46 L156 49 Q162 51 162 57 L162 62 L8 62 L8 56 Q8 52 15 52 Z"
+          fill="#1f3a5f"/>
+    <path d="M38 32 L54 32 L54 46 L28 46 Z M60 32 L104 32 Q110 32 114 36 L124 46 L60 46 Z" fill="#dfe8f3"/>
+    <circle cx="40" cy="62" r="11" fill="#fff" stroke="#1f3a5f" stroke-width="5"/>
+    <circle cx="130" cy="62" r="11" fill="#fff" stroke="#1f3a5f" stroke-width="5"/>
+  </svg>
+  <div class="project">GaadiGo</div>
+  <div class="sub">A Console-based Vehicle Rental System in Java</div>
+  <div class="subject">OOP with Java Mini Project</div>
+  <table>
+    <tr><td>Submitted by</td><td>[Your Name]</td></tr>
+    <tr><td>Roll number</td><td>[Roll Number]</td></tr>
+    <tr><td>Class / Semester</td><td>[Class / Semester]</td></tr>
+    <tr><td>Guide</td><td>[Guide Name]</td></tr>
+    <tr><td>College</td><td>[College Name]</td></tr>
+    <tr><td>Date</td><td>[Date]</td></tr>
+  </table>
+</div>
+
+<!-- ============================ 2. PROBLEM STATEMENT ============================ -->
+<div class="new-page">
+<h1>1. Problem Statement and Objectives</h1>
+<h2>Problem statement</h2>
+<p>
+A small vehicle rental shop rents out cars, bikes and trucks. Each type is priced differently:
+cars have seat and fuel rules, bikes get a long-rental discount, and trucks are charged per
+kilometre and by load capacity. Some vehicles must be insured, some may be insured, and some
+cannot be insured at all. Late returns must be penalised, regular customers should be rewarded,
+and every bill must include GST. Doing this by hand is slow and error-prone.
+</p>
+<p>
+<b>GaadiGo</b> is a menu-driven console program, written in plain Java, that keeps the fleet and the
+customers in memory, lets staff rent and return vehicles, calculates the bill with all the rules
+above, prints a neat invoice and saves it to a text file.
+</p>
+
+<h2>Objectives</h2>
+<ol>
+  <li>Model the rental shop using the core ideas of Object-Oriented Programming: encapsulation,
+      abstraction, inheritance, polymorphism (overriding and overloading), interfaces, static
+      members, final constants, composition and custom exceptions.</li>
+  <li>Calculate bills exactly as per the pricing rules and prove it with a self-check program
+      (worked examples A to D).</li>
+  <li>Never crash on bad input: every input is read as a full line and checked.</li>
+  <li>Keep the code small and readable so that every line can be explained in a viva.</li>
+  <li>Use only the standard Java library (no frameworks, no database, no external jars).</li>
+</ol>
+
+<h2>Technology used</h2>
+<ul>
+  <li>Java 17 (Eclipse Temurin JDK 17), compiled with plain <code>javac</code>.</li>
+  <li>Collections: <code>ArrayList</code>, <code>HashMap</code>. File output: <code>PrintWriter</code>.</li>
+  <li>16 Java source files in 6 packages, plus two scripts: <code>run.sh</code> and <code>test.sh</code>.</li>
+</ul>
+
+<h1 style="margin-top:22px">2. Features</h1>
+<table>
+  <tr><th style="width:6%">No.</th><th style="width:30%">Menu option</th><th>What it does</th></tr>
+  <tr><td>1</td><td>Show available vehicles</td><td>Lists only the vehicles that are free to rent.</td></tr>
+  <tr><td>2</td><td>Show all vehicles</td><td>Lists every vehicle with its status (Available / Rented), rate and details.</td></tr>
+  <tr><td>3</td><td>Register customer</td><td>Asks name and 10-digit phone; creates an ID such as CUST-503. Bad data is rejected.</td></tr>
+  <tr><td>4</td><td>Rent a vehicle</td><td>Asks customer ID, vehicle ID and days. Asks for insurance (car) or helmet (bike);
+      tells the user that truck insurance is mandatory. Renting an already-rented vehicle shows the
+      <code>VehicleNotAvailableException</code> message.</td></tr>
+  <tr><td>5</td><td>Return a vehicle</td><td>Asks the days actually used (and km for trucks), calculates the bill,
+      prints a boxed invoice and saves it to <code>invoices/INV-&lt;number&gt;.txt</code>.</td></tr>
+  <tr><td>6</td><td>Search by type</td><td>Shows all CARs, BIKEs or TRUCKs.</td></tr>
+  <tr><td>7</td><td>Customer history and tier</td><td>Shows a customer's tier, completed rentals and rentals in this session.</td></tr>
+  <tr><td>8</td><td>Agency summary</td><td>Total rentals, revenue (with GST), most rented vehicle, fleet size.</td></tr>
+  <tr><td>0</td><td>Exit</td><td>Leaves the menu; the <code>finally</code> block closes the Scanner.</td></tr>
+</table>
+<h3>Other features</h3>
+<ul>
+  <li><b>Loyalty tiers</b> (creative feature): 3 or more completed rentals = SILVER (5% off),
+      6 or more = GOLD (10% off). A "Tier upgraded!" message is printed when the tier changes.</li>
+  <li><b>Demo data</b>: 6 vehicles (including an EV, a 7-seater and a 12-tonne truck) and 2 customers are
+      preloaded, so the program can be demonstrated immediately.</li>
+  <li><b>Safe input</b>: typing <code>abc</code> or <code>-2</code> shows a message instead of crashing.</li>
+  <li><b>SelfCheck</b>: a plain-Java test program with 46 checks, run with <code>java -ea</code>.</li>
+</ul>
+</div>
+
+<!-- ============================ 4. UML ============================ -->
+<div class="new-page">
+<h1>3. UML Class Diagram</h1>
+<p style="font-size:10pt">All 16 classes, interfaces and enums of the project. Only the most important members are listed.
+<u>Underlined</u> members are static; <i>italic</i> names are abstract.</p>
+<div class="figure">
+<svg viewBox="0 0 1000 1175" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="u-tri" viewBox="0 0 20 20" refX="20" refY="10" markerWidth="18" markerHeight="18"
+            markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L20,10 L0,19 Z" fill="#fff" stroke="#222" stroke-width="1.6"/>
+    </marker>
+    <marker id="u-dia" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="26" markerHeight="14"
+            markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#222" stroke="#222" stroke-width="1"/>
+    </marker>
+    <marker id="u-odia" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="26" markerHeight="14"
+            markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#fff" stroke="#222" stroke-width="1.4"/>
+    </marker>
+    <marker id="u-arr" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14"
+            markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1,1 L13,7 L1,13" fill="none" stroke="#222" stroke-width="1.6"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #1f3a5f; stroke-width: 1.6; }
+      .hdr { fill: #dfe8f3; stroke: #1f3a5f; stroke-width: 1.6; }
+      .ihdr { fill: #e6f2e6; stroke: #2e7d32; stroke-width: 1.6; }
+      .ibox { fill: #ffffff; stroke: #2e7d32; stroke-width: 1.6; }
+      .ehdr { fill: #fbeee0; stroke: #a05a00; stroke-width: 1.6; }
+      .ebox { fill: #ffffff; stroke: #a05a00; stroke-width: 1.6; }
+      .xhdr { fill: #f4e3e3; stroke: #9a2b2b; stroke-width: 1.6; }
+      .sep { stroke: #1f3a5f; stroke-width: 1.2; }
+      .isep { stroke: #2e7d32; stroke-width: 1.2; }
+      .esep { stroke: #a05a00; stroke-width: 1.2; }
+      .name { font-size: 15px; font-weight: 700; text-anchor: middle; fill: #111; }
+      .st { font-size: 12px; font-style: italic; text-anchor: middle; fill: #333; }
+      .m { font-size: 12px; fill: #111; }
+      .s { text-decoration: underline; }
+      .ab { font-style: italic; }
+      .rel { fill: none; stroke: #222; stroke-width: 1.5; }
+      .dash { fill: none; stroke: #222; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .lbl { font-size: 12px; fill: #333; }
+      .lgd { font-size: 13px; fill: #111; }
+    </style>
+  </defs>
+
+  <!-- ===== Row 1: Customer, Rental, RentalAgency ===== -->
+  <!-- Customer -->
+  <rect class="hdr" x="20" y="20" width="280" height="28"/>
+  <rect class="box" x="20" y="48" width="280" height="144"/>
+  <text class="name" x="160" y="40">Customer</text>
+  <text class="m" x="28" y="64">- id, name, phone : String</text>
+  <text class="m" x="28" y="80">- completedRentals : int</text>
+  <text class="m" x="28" y="96">- tier : MembershipTier</text>
+  <text class="m s" x="28" y="112">- nextIdNumber : int</text>
+  <line class="sep" x1="20" y1="120" x2="300" y2="120"/>
+  <text class="m" x="28" y="136">+ Customer(name, phone)</text>
+  <text class="m" x="28" y="152">+ Customer(name, phone, previousRentals)</text>
+  <text class="m" x="28" y="168">+ recordCompletedRental() : boolean</text>
+  <text class="m" x="28" y="184">+ getTier() : MembershipTier</text>
+
+  <!-- Rental -->
+  <rect class="hdr" x="350" y="20" width="300" height="28"/>
+  <rect class="box" x="350" y="48" width="300" height="144"/>
+  <text class="name" x="500" y="40">Rental</text>
+  <text class="m" x="358" y="64">- customer : Customer</text>
+  <text class="m" x="358" y="80">- vehicle : Vehicle</text>
+  <text class="m" x="358" y="96">- daysBooked, daysUsed, kmDriven : int</text>
+  <text class="m s" x="358" y="112">- nextInvoiceNumber : int</text>
+  <line class="sep" x1="350" y1="120" x2="650" y2="120"/>
+  <text class="m" x="358" y="136">+ Rental(customer, vehicle, days, ins, helmet)</text>
+  <text class="m" x="358" y="152">+ closeRental(daysUsed, km) : void</text>
+  <text class="m" x="358" y="168">- calculateInsurance(days) : double</text>
+  <text class="m" x="358" y="184">+ getTotalAmount() : double</text>
+
+  <!-- RentalAgency -->
+  <rect class="hdr" x="690" y="20" width="280" height="28"/>
+  <rect class="box" x="690" y="48" width="280" height="144"/>
+  <text class="name" x="830" y="40">RentalAgency</text>
+  <text class="m" x="698" y="64">- vehicles : List&lt;Vehicle&gt;</text>
+  <text class="m" x="698" y="80">- customers : Map&lt;String, Customer&gt;</text>
+  <text class="m" x="698" y="96">- rentals : List&lt;Rental&gt;</text>
+  <line class="sep" x1="690" y1="104" x2="970" y2="104"/>
+  <text class="m" x="698" y="120">+ rentVehicle(...) : Rental</text>
+  <text class="m" x="698" y="136">+ returnVehicle(...) : Rental</text>
+  <text class="m" x="698" y="152">+ estimateRent(vehicle, days) : double</text>
+  <text class="m" x="698" y="168">+ searchByType(type) : List&lt;Vehicle&gt;</text>
+  <text class="m" x="698" y="184">+ getMostRentedVehicle() : Vehicle</text>
+
+  <!-- ===== Row 2: MembershipTier, Vehicle, exceptions ===== -->
+  <!-- MembershipTier -->
+  <rect class="hdr" x="20" y="250" width="200" height="42"/>
+  <rect class="box" x="20" y="292" width="200" height="104"/>
+  <text class="st" x="120" y="266">&#171;enum&#187;</text>
+  <text class="name" x="120" y="284">MembershipTier</text>
+  <text class="m" x="28" y="308">REGULAR(0)</text>
+  <text class="m" x="28" y="324">SILVER(5)</text>
+  <text class="m" x="28" y="340">GOLD(10)</text>
+  <line class="sep" x1="20" y1="348" x2="220" y2="348"/>
+  <text class="m" x="28" y="364">- discountPercent : int</text>
+  <line class="sep" x1="20" y1="372" x2="220" y2="372"/>
+  <text class="m" x="28" y="388">+ getDiscountPercent() : int</text>
+
+  <!-- Vehicle (abstract) -->
+  <rect class="hdr" x="330" y="250" width="340" height="42"/>
+  <rect class="box" x="330" y="292" width="340" height="192"/>
+  <text class="st" x="500" y="266">&#171;abstract&#187;</text>
+  <text class="name ab" x="500" y="284">Vehicle</text>
+  <text class="m" x="338" y="308">- id, brand, model : String</text>
+  <text class="m" x="338" y="324">- baseDailyRate : double</text>
+  <text class="m" x="338" y="340">- available : boolean</text>
+  <text class="m" x="338" y="356">- timesRented : int</text>
+  <text class="m s" x="338" y="372">+ LATE_PENALTY_RATE : double = 0.50</text>
+  <line class="sep" x1="330" y1="380" x2="670" y2="380"/>
+  <text class="m" x="338" y="396"># Vehicle(id, brand, model, baseDailyRate)</text>
+  <text class="m ab" x="338" y="412">+ calculateRent(days) : double</text>
+  <text class="m ab" x="338" y="428">+ getType() : String</text>
+  <text class="m" x="338" y="444">+ calculateRentForTrip(days, km) : double</text>
+  <text class="m" x="338" y="460">+ getLatePenaltyPerDay() : double</text>
+  <text class="m" x="338" y="476">+ toString() : String</text>
+
+  <!-- Exception (library) -->
+  <rect class="xhdr" x="720" y="250" width="250" height="44"/>
+  <text class="st" x="845" y="266">&#171;Java library&#187;</text>
+  <text class="name" x="845" y="285">java.lang.Exception</text>
+
+  <!-- VehicleNotAvailableException -->
+  <rect class="ehdr" x="720" y="330" width="250" height="44"/>
+  <text class="st" x="845" y="346">&#171;checked exception&#187;</text>
+  <text class="name" x="845" y="365" style="font-size:13.5px">VehicleNotAvailableException</text>
+
+  <!-- InvalidInputException -->
+  <rect class="ehdr" x="720" y="400" width="250" height="44"/>
+  <text class="st" x="845" y="416">&#171;checked exception&#187;</text>
+  <text class="name" x="845" y="435" style="font-size:13.5px">InvalidInputException</text>
+
+  <!-- ===== Row 3: Car, Bike, Truck ===== -->
+  <!-- Car -->
+  <rect class="hdr" x="20" y="540" width="290" height="28"/>
+  <rect class="box" x="20" y="568" width="290" height="144"/>
+  <text class="name" x="165" y="560">Car</text>
+  <text class="m" x="28" y="584">- seats : int</text>
+  <text class="m" x="28" y="600">- fuelType : FuelType</text>
+  <text class="m s" x="28" y="616">- nextIdNumber : int</text>
+  <line class="sep" x1="20" y1="624" x2="310" y2="624"/>
+  <text class="m" x="28" y="640">+ Car(brand, model, seats, fuelType)</text>
+  <text class="m" x="28" y="656">+ calculateRent(days) : double</text>
+  <text class="m" x="28" y="672">+ getInsurancePerDay() : double</text>
+  <text class="m" x="28" y="688">+ isInsuranceMandatory() : boolean</text>
+  <text class="m" x="28" y="704">+ toString() : String</text>
+
+  <!-- Bike -->
+  <rect class="hdr" x="355" y="540" width="290" height="28"/>
+  <rect class="box" x="355" y="568" width="290" height="96"/>
+  <text class="name" x="500" y="560">Bike</text>
+  <text class="m" x="363" y="584">- engineCc : int</text>
+  <text class="m s" x="363" y="600">- nextIdNumber : int</text>
+  <line class="sep" x1="355" y1="608" x2="645" y2="608"/>
+  <text class="m" x="363" y="624">+ Bike(brand, model, engineCc)</text>
+  <text class="m" x="363" y="640">+ calculateRent(days) : double</text>
+  <text class="m" x="363" y="656">+ toString() : String</text>
+
+  <!-- Truck -->
+  <rect class="hdr" x="680" y="540" width="290" height="28"/>
+  <rect class="box" x="680" y="568" width="290" height="176"/>
+  <text class="name" x="825" y="560">Truck</text>
+  <text class="m" x="688" y="584">- capacityTonnes : double</text>
+  <text class="m s" x="688" y="600">- nextIdNumber : int</text>
+  <line class="sep" x1="680" y1="608" x2="970" y2="608"/>
+  <text class="m" x="688" y="624">+ Truck(brand, model, capacityTonnes)</text>
+  <text class="m" x="688" y="640">+ calculateRent(days) : double</text>
+  <text class="m" x="688" y="656">+ calculateRent(days, km) : double</text>
+  <text class="m" x="688" y="672">+ calculateRentForTrip(days, km) : double</text>
+  <text class="m" x="688" y="688">+ getInsurancePerDay() : double</text>
+  <text class="m" x="688" y="704">+ isInsuranceMandatory() : boolean</text>
+  <text class="m" x="688" y="720">+ getGpsLocation() : String</text>
+  <text class="m" x="688" y="736">+ toString() : String</text>
+
+  <!-- ===== Row 4: FuelType, Insurable, Trackable ===== -->
+  <rect class="hdr" x="20" y="800" width="170" height="42"/>
+  <rect class="box" x="20" y="842" width="170" height="56"/>
+  <text class="st" x="105" y="816">&#171;enum&#187;</text>
+  <text class="name" x="105" y="834">FuelType</text>
+  <text class="m" x="28" y="858">PETROL</text>
+  <text class="m" x="28" y="874">DIESEL</text>
+  <text class="m" x="28" y="890">EV</text>
+
+  <rect class="ihdr" x="330" y="800" width="300" height="42"/>
+  <rect class="ibox" x="330" y="842" width="300" height="40"/>
+  <text class="st" x="480" y="816">&#171;interface&#187;</text>
+  <text class="name" x="480" y="834">Insurable</text>
+  <text class="m" x="338" y="858">+ getInsurancePerDay() : double</text>
+  <text class="m" x="338" y="874">+ isInsuranceMandatory() : boolean</text>
+
+  <rect class="ihdr" x="700" y="800" width="250" height="42"/>
+  <rect class="ibox" x="700" y="842" width="250" height="24"/>
+  <text class="st" x="825" y="816">&#171;interface&#187;</text>
+  <text class="name" x="825" y="834">Trackable</text>
+  <text class="m" x="708" y="858">+ getGpsLocation() : String</text>
+
+  <!-- ===== Row 5: SelfCheck, InvoicePrinter, Main ===== -->
+  <rect class="hdr" x="20" y="950" width="290" height="28"/>
+  <rect class="box" x="20" y="978" width="290" height="80"/>
+  <text class="name" x="165" y="970">SelfCheck</text>
+  <text class="m s" x="28" y="994">- checksPassed : int</text>
+  <line class="sep" x1="20" y1="1002" x2="310" y2="1002"/>
+  <text class="m s" x="28" y="1018">+ main(args) : void</text>
+  <text class="m s" x="28" y="1034">- exampleA() ... exampleD() : void</text>
+  <text class="m s" x="28" y="1050">- check(what, actual, expected) : void</text>
+
+  <rect class="hdr" x="355" y="950" width="290" height="42"/>
+  <rect class="box" x="355" y="992" width="290" height="80"/>
+  <text class="st" x="500" y="966">&#171;utility&#187;</text>
+  <text class="name" x="500" y="984">InvoicePrinter</text>
+  <text class="m s" x="363" y="1008">+ INVOICE_FOLDER : String</text>
+  <line class="sep" x1="355" y1="1016" x2="645" y2="1016"/>
+  <text class="m s" x="363" y="1032">+ money(amount) : String</text>
+  <text class="m s" x="363" y="1048">+ printAndSave(rental) : void</text>
+  <text class="m s" x="363" y="1064">+ buildInvoice(rental) : String</text>
+
+  <rect class="hdr" x="690" y="950" width="280" height="28"/>
+  <rect class="box" x="690" y="978" width="280" height="96"/>
+  <text class="name" x="830" y="970">Main</text>
+  <text class="m s" x="698" y="994">- SCANNER : Scanner</text>
+  <line class="sep" x1="690" y1="1002" x2="970" y2="1002"/>
+  <text class="m s" x="698" y="1018">+ main(args) : void</text>
+  <text class="m s" x="698" y="1034">- rentVehicle(agency) : void</text>
+  <text class="m s" x="698" y="1050">- returnVehicle(agency) : void</text>
+  <text class="m s" x="698" y="1066">- readInt(prompt) : int</text>
+
+  <!-- ===== Relationships ===== -->
+  <!-- Composition: Rental HAS-A Customer, Rental HAS-A Vehicle -->
+  <line class="rel" x1="350" y1="100" x2="300" y2="100" marker-start="url(#u-dia)"/>
+  <text class="lbl" x="304" y="94">1</text>
+  <line class="rel" x1="500" y1="192" x2="500" y2="250" marker-start="url(#u-dia)"/>
+  <text class="lbl" x="506" y="244">1</text>
+  <text class="lbl" x="506" y="226">has-a</text>
+
+  <!-- Aggregation: RentalAgency holds lists -->
+  <line class="rel" x1="690" y1="100" x2="650" y2="100" marker-start="url(#u-odia)"/>
+  <text class="lbl" x="654" y="94">*</text>
+  <polyline class="rel" points="830,20 830,8 160,8 160,20" marker-start="url(#u-odia)"/>
+  <text class="lbl" x="146" y="19">*</text>
+  <polyline class="rel" points="760,192 760,215 685,215 685,300 670,300" marker-start="url(#u-odia)"/>
+  <text class="lbl" x="674" y="294">*</text>
+
+  <!-- Association: Customer uses MembershipTier, Car uses FuelType -->
+  <line class="rel" x1="110" y1="192" x2="110" y2="250" marker-end="url(#u-arr)"/>
+  <text class="lbl" x="116" y="226">has-a</text>
+  <line class="rel" x1="100" y1="712" x2="100" y2="800" marker-end="url(#u-arr)"/>
+  <text class="lbl" x="106" y="760">has-a</text>
+
+  <!-- Inheritance: Car, Bike, Truck extend Vehicle (one shared arrow head) -->
+  <polyline class="rel" points="165,540 165,515 825,515 825,540"/>
+  <line class="rel" x1="500" y1="540" x2="500" y2="484" marker-end="url(#u-tri)"/>
+  <text class="lbl" x="508" y="508">extends</text>
+
+  <!-- Inheritance: exceptions extend java.lang.Exception -->
+  <line class="rel" x1="845" y1="330" x2="845" y2="294" marker-end="url(#u-tri)"/>
+  <polyline class="rel" points="720,422 708,422 708,272 720,272" marker-end="url(#u-tri)"/>
+
+  <!-- Implements (dashed): Car and Truck implement Insurable, Truck implements Trackable -->
+  <line class="dash" x1="260" y1="712" x2="420" y2="800" marker-end="url(#u-tri)"/>
+  <line class="dash" x1="720" y1="744" x2="560" y2="800" marker-end="url(#u-tri)"/>
+  <line class="dash" x1="880" y1="744" x2="880" y2="800" marker-end="url(#u-tri)"/>
+  <text class="lbl" x="250" y="770">implements</text>
+  <text class="lbl" x="640" y="790">implements</text>
+  <text class="lbl" x="888" y="778">implements</text>
+
+  <!-- Dependencies: Main uses RentalAgency and InvoicePrinter -->
+  <polyline class="rel" points="970,1000 986,1000 986,150 970,150" marker-end="url(#u-arr)"/>
+  <text class="lbl" x="946" y="940">uses</text>
+  <line class="rel" x1="690" y1="1012" x2="645" y2="1012" marker-end="url(#u-arr)"/>
+  <text class="lbl" x="652" y="1006">uses</text>
+
+  <!-- ===== Legend ===== -->
+  <rect x="20" y="1095" width="950" height="72" fill="#fafafa" stroke="#999"/>
+  <line class="rel" x1="35" y1="1115" x2="95" y2="1115" marker-end="url(#u-tri)"/>
+  <text class="lgd" x="105" y="1120">extends (inheritance)</text>
+  <line class="dash" x1="275" y1="1115" x2="335" y2="1115" marker-end="url(#u-tri)"/>
+  <text class="lgd" x="345" y="1120">implements (interface)</text>
+  <line class="rel" x1="530" y1="1115" x2="590" y2="1115" marker-start="url(#u-dia)"/>
+  <text class="lgd" x="600" y="1120">composition (HAS-A, diamond on the owner)</text>
+  <line class="rel" x1="35" y1="1148" x2="95" y2="1148" marker-start="url(#u-odia)"/>
+  <text class="lgd" x="105" y="1153">aggregation (agency holds lists)</text>
+  <line class="rel" x1="345" y1="1148" x2="405" y2="1148" marker-end="url(#u-arr)"/>
+  <text class="lgd" x="415" y="1153">has-a field / uses</text>
+  <text class="lgd" x="600" y="1153">- private  + public  # protected   underline = static</text>
+</svg>
+</div>
+<p class="caption">Figure 1: UML class diagram of GaadiGo. SelfCheck uses all model classes and RentalAgency (lines not drawn to keep the diagram readable).</p>
+</div>
+
+<!-- ============================ 5. FLOWCHART ============================ -->
+<div class="new-page">
+<h1>4. Flowchart: Rent and Return</h1>
+<div class="figure">
+<svg viewBox="0 0 1000 1500" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif"
+     style="max-height:238mm">
+  <defs>
+    <marker id="f-arr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12"
+            markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#222"/>
+    </marker>
+    <style>
+      .t  { fill: #dfe8f3; stroke: #1f3a5f; stroke-width: 1.8; }
+      .tg { fill: #dff0df; stroke: #2e7d32; stroke-width: 2.2; }
+      .p  { fill: #ffffff; stroke: #1f3a5f; stroke-width: 1.6; }
+      .d  { fill: #fff4e0; stroke: #a05a00; stroke-width: 1.6; }
+      .c  { fill: #ffffff; stroke: #9a2b2b; stroke-width: 1.8; }
+      .ln { fill: none; stroke: #222; stroke-width: 1.6; }
+      .tx { font-size: 15px; text-anchor: middle; fill: #111; }
+      .tb { font-size: 15px; text-anchor: middle; fill: #111; font-weight: 700; }
+      .ct { font-size: 15px; text-anchor: middle; fill: #9a2b2b; font-weight: 700; }
+      .yn { font-size: 13px; fill: #333; font-weight: 700; }
+      .sm { font-size: 12.5px; text-anchor: middle; fill: #555; }
+      .sl { font-size: 12.5px; fill: #555; }
+    </style>
+  </defs>
+
+  <!-- Start and menu -->
+  <rect class="t" x="330" y="10" width="340" height="44" rx="22"/>
+  <text class="tb" x="500" y="37">Program starts (Main.main)</text>
+  <line class="ln" x1="500" y1="54" x2="500" y2="80" marker-end="url(#f-arr)"/>
+  <rect class="p" x="290" y="80" width="420" height="44"/>
+  <text class="tx" x="500" y="107">Load demo data: 6 vehicles, 2 customers</text>
+  <line class="ln" x1="500" y1="124" x2="500" y2="150" marker-end="url(#f-arr)"/>
+  <rect class="t" x="330" y="150" width="340" height="44" rx="6"/>
+  <text class="tb" x="500" y="177">Menu shown (printMenu)</text>
+  <circle class="c" cx="230" cy="172" r="18"/>
+  <text class="ct" x="230" y="177">A</text>
+  <line class="ln" x1="248" y1="172" x2="330" y2="172" marker-end="url(#f-arr)"/>
+  <text class="sl" x="128" y="177">back to menu</text>
+  <line class="ln" x1="500" y1="194" x2="500" y2="220" marker-end="url(#f-arr)"/>
+  <rect class="p" x="260" y="220" width="480" height="44"/>
+  <text class="tx" x="500" y="247">User types a choice (readLine, then Integer.parseInt)</text>
+  <line class="ln" x1="500" y1="264" x2="500" y2="290" marker-end="url(#f-arr)"/>
+
+  <polygon class="d" points="500,290 610,330 500,370 390,330"/>
+  <text class="tx" x="500" y="335">Whole number?</text>
+  <line class="ln" x1="610" y1="330" x2="700" y2="330" marker-end="url(#f-arr)"/>
+  <text class="yn" x="630" y="322">No</text>
+  <circle class="c" cx="718" cy="330" r="18"/>
+  <text class="ct" x="718" y="335">A</text>
+  <text class="sl" x="745" y="335">"abc": InvalidInputException message</text>
+  <line class="ln" x1="500" y1="370" x2="500" y2="400" marker-end="url(#f-arr)"/>
+  <text class="yn" x="508" y="390">Yes</text>
+
+  <polygon class="d" points="500,400 620,440 500,480 380,440"/>
+  <text class="tx" x="500" y="445">Which option?</text>
+  <polyline class="ln" points="380,440 230,440 230,530" marker-end="url(#f-arr)"/>
+  <text class="yn" x="260" y="432">4: Rent</text>
+  <polyline class="ln" points="620,440 770,440 770,530" marker-end="url(#f-arr)"/>
+  <text class="yn" x="672" y="432">5: Return</text>
+  <line class="ln" x1="500" y1="480" x2="500" y2="512" marker-end="url(#f-arr)"/>
+  <circle class="c" cx="500" cy="530" r="18"/>
+  <text class="ct" x="500" y="535">A</text>
+  <text class="sm" x="500" y="568">1-3, 6-8: other actions,</text>
+  <text class="sm" x="500" y="584">then back to menu.</text>
+  <text class="sm" x="500" y="604">0: exit; finally block</text>
+  <text class="sm" x="500" y="620">closes the Scanner.</text>
+
+  <!-- ===== Rent column (x = 230) ===== -->
+  <rect class="p" x="70" y="530" width="320" height="44"/>
+  <text class="tx" x="230" y="557">Enter Customer ID</text>
+  <line class="ln" x1="230" y1="574" x2="230" y2="600" marker-end="url(#f-arr)"/>
+  <polygon class="d" points="230,600 340,640 230,680 120,640"/>
+  <text class="tx" x="230" y="645">Customer found?</text>
+  <line class="ln" x1="340" y1="640" x2="422" y2="640" marker-end="url(#f-arr)"/>
+  <text class="yn" x="352" y="632">No</text>
+  <circle class="c" cx="440" cy="640" r="18"/>
+  <text class="ct" x="440" y="645">A</text>
+  <line class="ln" x1="230" y1="680" x2="230" y2="710" marker-end="url(#f-arr)"/>
+  <text class="yn" x="238" y="700">Yes</text>
+
+  <rect class="p" x="70" y="710" width="320" height="44"/>
+  <text class="tx" x="230" y="737">Enter Vehicle ID</text>
+  <line class="ln" x1="230" y1="754" x2="230" y2="780" marker-end="url(#f-arr)"/>
+  <polygon class="d" points="230,780 350,820 230,860 110,820"/>
+  <text class="tx" x="230" y="825">Vehicle available?</text>
+  <line class="ln" x1="350" y1="820" x2="422" y2="820" marker-end="url(#f-arr)"/>
+  <text class="yn" x="360" y="812">No</text>
+  <circle class="c" cx="440" cy="820" r="18"/>
+  <text class="ct" x="440" y="825">A</text>
+  <text class="sm" x="440" y="856">throws</text>
+  <text class="sm" x="440" y="871">VehicleNot-</text>
+  <text class="sm" x="440" y="886">Available-</text>
+  <text class="sm" x="440" y="901">Exception</text>
+  <line class="ln" x1="230" y1="860" x2="230" y2="890" marker-end="url(#f-arr)"/>
+  <text class="yn" x="238" y="880">Yes</text>
+
+  <rect class="p" x="70" y="890" width="320" height="44"/>
+  <text class="tx" x="230" y="917">Enter days to book</text>
+  <line class="ln" x1="230" y1="934" x2="230" y2="960" marker-end="url(#f-arr)"/>
+  <polygon class="d" points="230,960 330,1000 230,1040 130,1000"/>
+  <text class="tx" x="230" y="1005">Days &gt; 0 ?</text>
+  <line class="ln" x1="330" y1="1000" x2="422" y2="1000" marker-end="url(#f-arr)"/>
+  <text class="yn" x="342" y="992">No</text>
+  <circle class="c" cx="440" cy="1000" r="18"/>
+  <text class="ct" x="440" y="1005">A</text>
+  <text class="sm" x="440" y="1036">e.g. -2</text>
+  <line class="ln" x1="230" y1="1040" x2="230" y2="1070" marker-end="url(#f-arr)"/>
+  <text class="yn" x="238" y="1060">Yes</text>
+
+  <rect class="p" x="70" y="1070" width="320" height="88"/>
+  <text class="tb" x="230" y="1093">Ask extras by type</text>
+  <text class="tx" x="230" y="1113">Car: optional insurance (y/n)</text>
+  <text class="tx" x="230" y="1132">Bike: helmet (y/n)</text>
+  <text class="tx" x="230" y="1151">Truck: insurance is mandatory</text>
+  <line class="ln" x1="230" y1="1158" x2="230" y2="1184" marker-end="url(#f-arr)"/>
+
+  <rect class="p" x="70" y="1184" width="320" height="88"/>
+  <text class="tx" x="230" y="1207">Create Rental (HAS-A Customer,</text>
+  <text class="tx" x="230" y="1226">HAS-A Vehicle); mark vehicle</text>
+  <text class="tx" x="230" y="1245">rented; show estimated rent</text>
+  <text class="tx" x="230" y="1264">(polymorphic calculateRent)</text>
+  <line class="ln" x1="230" y1="1272" x2="230" y2="1298" marker-end="url(#f-arr)"/>
+  <circle class="c" cx="230" cy="1316" r="18"/>
+  <text class="ct" x="230" y="1321">A</text>
+  <text class="sl" x="256" y="1321">back to menu</text>
+
+  <!-- ===== Return column (x = 770) ===== -->
+  <rect class="p" x="610" y="530" width="320" height="44"/>
+  <text class="tx" x="770" y="557">Enter Vehicle ID to return</text>
+  <line class="ln" x1="770" y1="574" x2="770" y2="600" marker-end="url(#f-arr)"/>
+  <polygon class="d" points="770,600 900,640 770,680 640,640"/>
+  <text class="tx" x="770" y="645">Active rental found?</text>
+  <line class="ln" x1="640" y1="640" x2="578" y2="640" marker-end="url(#f-arr)"/>
+  <text class="yn" x="600" y="632">No</text>
+  <circle class="c" cx="560" cy="640" r="18"/>
+  <text class="ct" x="560" y="645">A</text>
+  <line class="ln" x1="770" y1="680" x2="770" y2="710" marker-end="url(#f-arr)"/>
+  <text class="yn" x="778" y="700">Yes</text>
+
+  <rect class="p" x="610" y="710" width="320" height="44"/>
+  <text class="tx" x="770" y="737">Enter days actually used</text>
+  <line class="ln" x1="770" y1="754" x2="770" y2="780" marker-end="url(#f-arr)"/>
+  <polygon class="d" points="770,780 880,820 770,860 660,820"/>
+  <text class="tx" x="770" y="825">Days used &gt; 0 ?</text>
+  <line class="ln" x1="660" y1="820" x2="578" y2="820" marker-end="url(#f-arr)"/>
+  <text class="yn" x="610" y="812">No</text>
+  <circle class="c" cx="560" cy="820" r="18"/>
+  <text class="ct" x="560" y="825">A</text>
+  <line class="ln" x1="770" y1="860" x2="770" y2="884" marker-end="url(#f-arr)"/>
+  <text class="yn" x="778" y="878">Yes</text>
+
+  <polygon class="d" points="770,884 870,920 770,956 670,920"/>
+  <text class="tx" x="770" y="925">Is it a truck?</text>
+  <line class="ln" x1="770" y1="956" x2="770" y2="976" marker-end="url(#f-arr)"/>
+  <text class="yn" x="778" y="972">Yes</text>
+  <polyline class="ln" points="670,920 596,920 596,1100 610,1100" marker-end="url(#f-arr)"/>
+  <text class="yn" x="626" y="912">No</text>
+
+  <rect class="p" x="640" y="976" width="260" height="44"/>
+  <text class="tx" x="770" y="1003">Enter km driven (0 or more)</text>
+  <line class="ln" x1="900" y1="998" x2="950" y2="998" marker-end="url(#f-arr)"/>
+  <circle class="c" cx="968" cy="998" r="18"/>
+  <text class="ct" x="968" y="1003">A</text>
+  <text class="sm" x="960" y="1036">if invalid</text>
+  <line class="ln" x1="770" y1="1020" x2="770" y2="1046" marker-end="url(#f-arr)"/>
+
+  <rect class="p" x="610" y="1046" width="320" height="104"/>
+  <text class="tb" x="770" y="1069">closeRental() calculates the bill</text>
+  <text class="tx" x="770" y="1089">rent (+ helmet) + late penalty</text>
+  <text class="tx" x="770" y="1108">+ insurance = subtotal</text>
+  <text class="tx" x="770" y="1127">- membership discount</text>
+  <text class="tx" x="770" y="1146">+ 18% GST = total</text>
+  <line class="ln" x1="770" y1="1150" x2="770" y2="1176" marker-end="url(#f-arr)"/>
+
+  <rect class="p" x="610" y="1176" width="320" height="66"/>
+  <text class="tx" x="770" y="1203">Vehicle available again;</text>
+  <text class="tx" x="770" y="1225">customer tier updated</text>
+  <line class="ln" x1="770" y1="1242" x2="770" y2="1268" marker-end="url(#f-arr)"/>
+
+  <rect class="p" x="610" y="1268" width="320" height="44"/>
+  <text class="tx" x="770" y="1295">Invoice printed (InvoicePrinter)</text>
+  <line class="ln" x1="770" y1="1312" x2="770" y2="1338" marker-end="url(#f-arr)"/>
+
+  <rect class="tg" x="610" y="1338" width="320" height="48" rx="24"/>
+  <text class="tb" x="770" y="1367">Invoice saved: invoices/INV-n.txt</text>
+  <line class="ln" x1="770" y1="1386" x2="770" y2="1412" marker-end="url(#f-arr)"/>
+
+  <rect class="p" x="610" y="1412" width="320" height="44"/>
+  <text class="tx" x="770" y="1439">If tier changed: "Tier upgraded!"</text>
+  <line class="ln" x1="770" y1="1456" x2="770" y2="1468" marker-end="url(#f-arr)"/>
+  <circle class="c" cx="770" cy="1484" r="15"/>
+  <text class="ct" x="770" y="1489">A</text>
+
+  <!-- Connector legend -->
+  <rect x="20" y="1378" width="520" height="92" fill="#fafafa" stroke="#999"/>
+  <circle class="c" cx="50" cy="1404" r="16"/>
+  <text class="ct" x="50" y="1409">A</text>
+  <text class="sl" x="76" y="1400" style="font-size:14px">Connector: go back to "Menu shown".</text>
+  <text class="sl" x="76" y="1420" style="font-size:14px">On a "No" branch the matching message is printed first.</text>
+  <text class="sl" x="76" y="1440" style="font-size:14px">The menu loop in Main catches the exception, so the</text>
+  <text class="sl" x="76" y="1460" style="font-size:14px">program never crashes.</text>
+</svg>
+</div>
+<p class="caption">Figure 2: Rent and return flow, from program start to the saved invoice.</p>
+</div>
+
+<!-- ============================ 6. OOP TABLE ============================ -->
+<div class="landscape">
+<h1>5. OOP Concepts Used</h1>
+<p>Every code box below is copied from the real source files in <code>src/com/gaadigo/</code>.</p>
+<table class="oop-table">
+  <tr><th>Concept</th><th>Where</th><th>Code (from the project)</th><th>Simple explanation</th></tr>
+
+  <tr>
+    <td>1. Encapsulation</td>
+    <td>Customer.java fields; Rental.java, constructor <code>Rental(...)</code></td>
+    <td><pre class="code" data-src="src/com/gaadigo/model/Customer.java" data-from="private int completedRentals;" data-lines="2">private int completedRentals;
+private MembershipTier tier;</pre>
+        <pre class="code" data-src="src/com/gaadigo/model/Rental.java" data-from="if (daysBooked &lt;= 0) {" data-lines="3">if (daysBooked &lt;= 0) {
+    throw new IllegalArgumentException("Days booked must be greater than 0");
+}</pre></td>
+    <td>Fields are <code>private</code>, so other classes cannot change them directly. The tier changes
+        only through <code>recordCompletedRental()</code>. The Rental constructor checks the data first,
+        so a rental with 0 days can never be created.</td>
+  </tr>
+
+  <tr>
+    <td>2. Abstraction</td>
+    <td>Vehicle.java, <code>calculateRent(int)</code>, <code>getType()</code></td>
+    <td><pre class="code" data-src="src/com/gaadigo/model/Vehicle.java" data-from="public abstract class Vehicle {" data-lines="1">public abstract class Vehicle {</pre>
+        <pre class="code" data-src="src/com/gaadigo/model/Vehicle.java" data-from="public abstract double calculateRent(int days);" data-lines="1">public abstract double calculateRent(int days);</pre>
+        <pre class="code" data-src="src/com/gaadigo/model/Vehicle.java" data-from="public abstract String getType();" data-lines="1">public abstract String getType();</pre></td>
+    <td>Vehicle says WHAT every vehicle must do (calculate rent) but not HOW. You cannot create a
+        plain Vehicle; you create a Car, Bike or Truck.</td>
+  </tr>
+
+  <tr>
+    <td>3. Inheritance and constructor chaining</td>
+    <td>Car.java, constructor <code>Car(...)</code> (same in Bike, Truck)</td>
+    <td><pre class="code" data-src="src/com/gaadigo/model/Car.java" data-from="public class Car extends Vehicle implements Insurable {" data-lines="1">public class Car extends Vehicle implements Insurable {</pre>
+        <pre class="code" data-src="src/com/gaadigo/model/Car.java" data-from="public Car(String brand, String model, int seats, FuelType fuelType) {" data-lines="2">public Car(String brand, String model, int seats, FuelType fuelType) {
+    super(generateId(), brand, model, BASE_RATE_PER_DAY);</pre></td>
+    <td>Car IS-A Vehicle, so it gets id, brand, model and availability for free.
+        <code>super(...)</code> calls the Vehicle constructor first.</td>
+  </tr>
+
+  <tr>
+    <td>4. Runtime polymorphism (overriding)</td>
+    <td>RentalAgency.java, field <code>vehicles</code> and <code>estimateRent()</code>; Bike.java <code>calculateRent()</code></td>
+    <td><pre class="code" data-src="src/com/gaadigo/service/RentalAgency.java" data-from="private final List&lt;Vehicle&gt; vehicles = new ArrayList&lt;&gt;();" data-lines="1">private final List&lt;Vehicle&gt; vehicles = new ArrayList&lt;&gt;();</pre>
+        <pre class="code" data-src="src/com/gaadigo/service/RentalAgency.java" data-from="public double estimateRent(Vehicle vehicle, int days) {" data-lines="3">public double estimateRent(Vehicle vehicle, int days) {
+    return vehicle.calculateRent(days);
+}</pre>
+        <pre class="code" data-src="src/com/gaadigo/model/Bike.java" data-from="double rent = BASE_RATE_PER_DAY * days;" data-lines="4">double rent = BASE_RATE_PER_DAY * days;
+if (days &gt;= LONG_RENTAL_DAYS) {
+    rent = rent - (rent * LONG_RENTAL_DISCOUNT_RATE);
+}</pre></td>
+    <td>The agency only sees a <code>Vehicle</code>. At run time Java looks at the real object
+        and runs the Car, Bike or Truck version of <code>calculateRent</code>.</td>
+  </tr>
+
+  <tr>
+    <td>5. Compile-time polymorphism (overloading)</td>
+    <td>Truck.java, <code>calculateRent(int)</code> and <code>calculateRent(int, int)</code></td>
+    <td><pre class="code" data-src="src/com/gaadigo/model/Truck.java" data-from="public double calculateRent(int days) {" data-lines="3">public double calculateRent(int days) {
+    return calculateRent(days, 0);
+}</pre>
+        <pre class="code" data-src="src/com/gaadigo/model/Truck.java" data-from="public double calculateRent(int days, int km) {" data-lines="1">public double calculateRent(int days, int km) {</pre></td>
+    <td>Same method name, different parameters. The compiler picks the version from the
+        arguments: <code>calculateRent(2)</code> or <code>calculateRent(2, 150)</code>.</td>
+  </tr>
+
+  <tr>
+    <td>6. Interfaces (multiple inheritance of type)</td>
+    <td>Truck.java class header and <code>isInsuranceMandatory()</code></td>
+    <td><pre class="code" data-src="src/com/gaadigo/model/Truck.java" data-from="public class Truck extends Vehicle implements Insurable, Trackable {" data-lines="1">public class Truck extends Vehicle implements Insurable, Trackable {</pre>
+        <pre class="code" data-src="src/com/gaadigo/model/Truck.java" data-from="public boolean isInsuranceMandatory() {" data-lines="3">public boolean isInsuranceMandatory() {
+    return true;
+}</pre></td>
+    <td>A class can extend only one class but can implement many interfaces. Truck promises
+        both Insurable and Trackable methods. Bike implements neither.</td>
+  </tr>
+
+  <tr>
+    <td>7. Static members</td>
+    <td>Car.java, <code>nextIdNumber</code> and <code>generateId()</code></td>
+    <td><pre class="code" data-src="src/com/gaadigo/model/Car.java" data-from="private static int nextIdNumber = 101;" data-lines="1">private static int nextIdNumber = 101;</pre>
+        <pre class="code" data-src="src/com/gaadigo/model/Car.java" data-from="private static String generateId() {" data-lines="5">private static String generateId() {
+    String id = "CAR-" + nextIdNumber;
+    nextIdNumber++;
+    return id;
+}</pre></td>
+    <td>A static field belongs to the class, not to one object, so all cars share one counter:
+        CAR-101, CAR-102 and so on. Invoice numbers work the same way in Rental.</td>
+  </tr>
+
+  <tr>
+    <td>8. final constants</td>
+    <td>Truck.java, price constants</td>
+    <td><pre class="code" data-src="src/com/gaadigo/model/Truck.java" data-from="public static final double BASE_RATE_PER_DAY = 3000.0;" data-lines="5">public static final double BASE_RATE_PER_DAY = 3000.0;
+public static final double RATE_PER_KM = 12.0;
+public static final double HEAVY_LOAD_EXTRA_PER_DAY = 1000.0;
+public static final double HEAVY_LOAD_LIMIT_TONNES = 10.0;
+public static final double INSURANCE_PER_DAY = 500.0;</pre></td>
+    <td>Every price has a name and can never be changed while the program runs. There are no
+        "magic numbers" inside the formulas.</td>
+  </tr>
+
+  <tr>
+    <td>9. Composition (HAS-A)</td>
+    <td>Rental.java, fields <code>customer</code> and <code>vehicle</code></td>
+    <td><pre class="code" data-src="src/com/gaadigo/model/Rental.java" data-from="private final Customer customer;   // HAS-A Customer" data-lines="2">private final Customer customer;   // HAS-A Customer
+private final Vehicle vehicle;     // HAS-A Vehicle</pre></td>
+    <td>A Rental is built from other objects: it HAS-A Customer and HAS-A Vehicle,
+        instead of copying their data.</td>
+  </tr>
+
+  <tr>
+    <td>10. Custom exception and try / catch / finally</td>
+    <td>VehicleNotAvailableException.java; Main.java <code>main()</code></td>
+    <td><pre class="code" data-src="src/com/gaadigo/exceptions/VehicleNotAvailableException.java" data-from="public class VehicleNotAvailableException extends Exception {" data-lines="1">public class VehicleNotAvailableException extends Exception {</pre>
+        <pre class="code" data-src="src/com/gaadigo/Main.java" data-from="} catch (VehicleNotAvailableException e) {" data-lines="2">} catch (VehicleNotAvailableException e) {
+    System.out.println("Not available: " + e.getMessage());</pre>
+        <pre class="code" data-src="src/com/gaadigo/Main.java" data-from="} finally {" data-lines="5">} finally {
+    // finally ALWAYS runs, whether we left the loop normally or by an exception.
+    SCANNER.close();
+    System.out.println("Scanner closed. Program ended.");
+}</pre></td>
+    <td>Our own checked exception describes a business problem. <code>catch</code> shows the
+        message and the menu continues; <code>finally</code> always closes the Scanner.</td>
+  </tr>
+
+  <tr>
+    <td>11. toString() overriding</td>
+    <td>Car.java <code>toString()</code> (also Vehicle, Bike, Truck)</td>
+    <td><pre class="code" data-src="src/com/gaadigo/model/Car.java" data-from="public String toString() {" data-lines="3">public String toString() {
+    return super.toString() + " | " + seats + " seats, " + fuelType;
+}</pre></td>
+    <td>Printing a vehicle calls its own <code>toString()</code>. Car reuses the parent's text with
+        <code>super.toString()</code> and adds seats and fuel.</td>
+  </tr>
+
+  <tr>
+    <td>12. instanceof (used once)</td>
+    <td>Rental.java, <code>calculateInsurance()</code></td>
+    <td><pre class="code" data-src="src/com/gaadigo/model/Rental.java" data-from="if (vehicle instanceof Insurable) {" data-lines="6">if (vehicle instanceof Insurable) {
+    Insurable insurable = (Insurable) vehicle;
+    if (insurable.isInsuranceMandatory() || insuranceOpted) {
+        return insurable.getInsurancePerDay() * days;
+    }
+}</pre></td>
+    <td>Insurance is not part of Vehicle (a Bike cannot be insured). Billing checks whether
+        this vehicle implements Insurable before casting and asking its price.</td>
+  </tr>
+
+  <tr>
+    <td>13. Enum with a field</td>
+    <td>MembershipTier.java</td>
+    <td><pre class="code" data-src="src/com/gaadigo/model/MembershipTier.java" data-from="REGULAR(0)," data-lines="5">REGULAR(0),
+SILVER(5),
+GOLD(10);
+
+private final int discountPercent;</pre></td>
+    <td>Each tier stores its own discount percent, so the bill just asks
+        <code>getDiscountPercent()</code>. No if/else chain is needed.</td>
+  </tr>
+
+  <tr>
+    <td>14. Constructor overloading</td>
+    <td>Customer.java, two constructors</td>
+    <td><pre class="code" data-src="src/com/gaadigo/model/Customer.java" data-from="public Customer(String name, String phone) {" data-lines="3">public Customer(String name, String phone) {
+    this(name, phone, 0);
+}</pre></td>
+    <td>A new customer has 0 rentals; demo customers can start with previous rentals.
+        <code>this(...)</code> calls the other constructor so validation is written once.</td>
+  </tr>
+
+  <tr>
+    <td>15. Safe input handling</td>
+    <td>Main.java, <code>readInt()</code></td>
+    <td><pre class="code" data-src="src/com/gaadigo/Main.java" data-from="private static int readInt(String prompt) throws InvalidInputException {" data-lines="8">private static int readInt(String prompt) throws InvalidInputException {
+    String text = readLine(prompt);
+    try {
+        return Integer.parseInt(text.trim());
+    } catch (NumberFormatException e) {
+        throw new InvalidInputException("'" + text + "' is not a whole number");
+    }
+}</pre></td>
+    <td>Every input is read as a full line. If it is not a number, Java's
+        <code>NumberFormatException</code> is turned into our <code>InvalidInputException</code>.</td>
+  </tr>
+</table>
+</div>
+
+<!-- ============================ 7. CLASS BY CLASS ============================ -->
+<div class="new-page">
+<h1>6. Class-by-Class Explanation</h1>
+<p>The 16 source files are grouped into packages under <code>src/com/gaadigo/</code>.</p>
+
+<h2>Package model</h2>
+<p><b>Vehicle.java</b> (abstract class). The parent of all vehicles. It stores the ID, brand, model,
+base daily rate, whether the vehicle is available, and how many times it was rented. It declares the
+abstract methods <code>calculateRent(int days)</code> and <code>getType()</code>, which every child must write.
+It also gives shared code: <code>getLatePenaltyPerDay()</code> (50% of the base rate),
+<code>calculateRentForTrip(days, km)</code> (ignores km by default) and <code>toString()</code>.</p>
+
+<p><b>Car.java</b>. Extends Vehicle and implements Insurable. Rs.1500 per day, plus Rs.300 per day for a
+7-seater, then 5% off for an EV. Insurance is optional (<code>isInsuranceMandatory()</code> returns false).
+IDs come from a static counter: CAR-101, CAR-102, and so on.</p>
+
+<p><b>Bike.java</b>. Extends Vehicle only. Rs.400 per day with 15% off when the rental is 7 days or longer.
+It has no insurance and no GPS, so it implements no interface. The helmet price constant
+<code>HELMET_PER_DAY</code> lives here, but the helmet is billed in Rental.</p>
+
+<p><b>Truck.java</b>. Extends Vehicle and implements Insurable and Trackable. It has two
+<code>calculateRent</code> methods (overloading). Rs.3000 per day, plus Rs.1000 per day when capacity is above
+10 tonnes, plus Rs.12 per km. Insurance is mandatory. It also overrides
+<code>calculateRentForTrip(days, km)</code> so that km are charged at return time.</p>
+
+<p><b>Customer.java</b>. Name, 10-digit phone, number of completed rentals and the membership tier. It has two
+constructors. <code>recordCompletedRental()</code> adds one rental, recalculates the tier and returns
+true if the tier went up.</p>
+
+<p><b>Rental.java</b>. One booking. It HAS-A Customer and HAS-A Vehicle. <code>closeRental(daysUsed, km)</code>
+calculates every part of the bill in order: rent, helmet, late penalty, insurance, subtotal, discount,
+GST and total. It also gives the invoice number (INV-1001, INV-1002, ...) from a static counter.
+<code>calculateInsurance()</code> is the only place that uses <code>instanceof</code>.</p>
+
+<p><b>FuelType.java</b> (enum). PETROL, DIESEL, EV.</p>
+<p><b>MembershipTier.java</b> (enum). REGULAR (0%), SILVER (5%), GOLD (10%); the percent is stored in a field.</p>
+
+<h2>Package contracts</h2>
+<p><b>Insurable.java</b> (interface). <code>getInsurancePerDay()</code> and <code>isInsuranceMandatory()</code>.</p>
+<p><b>Trackable.java</b> (interface). <code>getGpsLocation()</code>, which returns a fixed, pretend location.</p>
+
+<h2>Package exceptions</h2>
+<p><b>VehicleNotAvailableException.java</b>. A checked exception thrown when someone tries to rent a vehicle
+that is already rented.</p>
+<p><b>InvalidInputException.java</b>. A checked exception for bad input: text instead of a number,
+days of 0 or less, unknown IDs, or an answer that is not y/n.</p>
+
+<h2>Package service</h2>
+<p><b>RentalAgency.java</b>. The "shop". It holds <code>List&lt;Vehicle&gt;</code>,
+<code>Map&lt;String, Customer&gt;</code> and <code>List&lt;Rental&gt;</code>. Main methods:
+<code>rentVehicle()</code>, <code>returnVehicle()</code>, <code>findAvailableVehicle()</code>,
+<code>findActiveRental()</code>, <code>searchByType()</code>, <code>getAvailableVehicles()</code>,
+<code>estimateRent()</code>, <code>getTotalRevenue()</code> and <code>getMostRentedVehicle()</code>.</p>
+
+<h2>Package util</h2>
+<p><b>InvoicePrinter.java</b>. Only static methods. <code>buildInvoice()</code> makes the boxed bill as text,
+<code>printAndSave()</code> prints it and writes it to <code>invoices/INV-&lt;number&gt;.txt</code>,
+and <code>money()</code> formats amounts as "Rs." with 2 decimals.</p>
+
+<h2>Package com.gaadigo (top level)</h2>
+<p><b>Main.java</b>. Loads the demo data, shows the menu in a loop and calls the agency. The helpers
+<code>readLine()</code>, <code>readInt()</code>, <code>readPositiveInt()</code>,
+<code>readNonNegativeInt()</code> and <code>readYesNo()</code> make sure bad input never crashes the program.
+<code>try / catch / finally</code> is used around the menu loop.</p>
+<p><b>SelfCheck.java</b>. A plain-Java test program (no JUnit). It checks worked examples A-D and other
+rules with <code>assert</code>. It must be run with <code>java -ea</code>; otherwise it stops and says so.</p>
+</div>
+
+<!-- ============================ 8. PRICING ============================ -->
+<div class="new-page">
+<h1>7. Pricing Rules and Worked Examples</h1>
+<table>
+  <tr><th style="width:16%">Vehicle</th><th>Rule</th></tr>
+  <tr><td>Car</td><td>Rs.1500/day. A 7-seater adds Rs.300/day. An EV gets a 5% green discount on the car's rent.
+      Insurance is optional at Rs.250/day.</td></tr>
+  <tr><td>Bike</td><td>Rs.400/day. 7 days or more: 15% off the bike's rent. Optional helmet Rs.50/day (not discounted).
+      No insurance.</td></tr>
+  <tr><td>Truck</td><td>Rs.3000/day + Rs.12 per km + Rs.1000/day if capacity is more than 10 tonnes.
+      Insurance is mandatory at Rs.500/day.</td></tr>
+  <tr><td>Late return</td><td>Rent is charged for the actual days used, plus a penalty of 50% of the vehicle's
+      base daily rate (Car 1500, Bike 400, Truck 3000) for every extra day.</td></tr>
+  <tr><td>Insurance</td><td>Charged for the actual days used.</td></tr>
+  <tr><td>Bill order</td><td>rent (+ helmet) + late penalty + insurance = subtotal; subtract the membership
+      discount (% of subtotal); add 18% GST on the discounted amount = total.</td></tr>
+  <tr><td>Loyalty</td><td>After each completed return: 3 or more rentals = SILVER (5%), 6 or more = GOLD (10%).</td></tr>
+</table>
+<div class="note"><b>Interpretation used:</b> the "base daily rate" for the late penalty is the standard rate of the
+vehicle type. It does not include the 7-seater extra or the EV discount, so the penalty is Rs.750 per extra day for any car.
+The bike's 15% discount depends on the days actually charged (days used).</div>
+
+<div class="avoid-break">
+<h3>Example A: petrol 5-seater car, booked 3, used 3, insurance yes, REGULAR</h3>
+<table>
+  <tr><th>Step</th><th>Calculation</th><th class="num">Amount</th></tr>
+  <tr><td>Rent</td><td>1500 x 3 days</td><td class="num">Rs.4500.00</td></tr>
+  <tr><td>Late penalty</td><td>used = booked, no extra days</td><td class="num">Rs.0.00</td></tr>
+  <tr><td>Insurance</td><td>250 x 3 days (optional, chosen)</td><td class="num">Rs.750.00</td></tr>
+  <tr><td>Subtotal</td><td>4500 + 0 + 750</td><td class="num">Rs.5250.00</td></tr>
+  <tr><td>Discount</td><td>REGULAR = 0%</td><td class="num">Rs.0.00</td></tr>
+  <tr><td>GST</td><td>18% of 5250</td><td class="num">Rs.945.00</td></tr>
+  <tr class="total"><td>Total</td><td>5250 + 945</td><td class="num">Rs.6195.00</td></tr>
+</table>
+</div>
+
+<div class="avoid-break">
+<h3>Example B: bike, booked 7, used 7, helmet yes, REGULAR</h3>
+<table>
+  <tr><th>Step</th><th>Calculation</th><th class="num">Amount</th></tr>
+  <tr><td>Bike rent</td><td>400 x 7 = 2800, minus 15% (420) because days &gt;= 7</td><td class="num">Rs.2380.00</td></tr>
+  <tr><td>Helmet</td><td>50 x 7 days (not discounted)</td><td class="num">Rs.350.00</td></tr>
+  <tr><td>Late penalty / insurance</td><td>none / a Bike is not Insurable</td><td class="num">Rs.0.00</td></tr>
+  <tr><td>Subtotal</td><td>2380 + 350</td><td class="num">Rs.2730.00</td></tr>
+  <tr><td>GST</td><td>18% of 2730</td><td class="num">Rs.491.40</td></tr>
+  <tr class="total"><td>Total</td><td>2730 + 491.40</td><td class="num">Rs.3221.40</td></tr>
+</table>
+</div>
+
+<div class="avoid-break">
+<h3>Example C: 12-tonne truck, booked 2, used 2, 150 km, REGULAR</h3>
+<table>
+  <tr><th>Step</th><th>Calculation</th><th class="num">Amount</th></tr>
+  <tr><td>Daily rent</td><td>3000 x 2 days</td><td class="num">Rs.6000.00</td></tr>
+  <tr><td>Capacity extra</td><td>12 t &gt; 10 t, so 1000 x 2 days</td><td class="num">Rs.2000.00</td></tr>
+  <tr><td>Km charge</td><td>12 x 150 km</td><td class="num">Rs.1800.00</td></tr>
+  <tr><td>Rent</td><td>6000 + 2000 + 1800</td><td class="num">Rs.9800.00</td></tr>
+  <tr><td>Insurance</td><td>500 x 2 days (mandatory)</td><td class="num">Rs.1000.00</td></tr>
+  <tr><td>Subtotal</td><td>9800 + 1000</td><td class="num">Rs.10800.00</td></tr>
+  <tr><td>GST</td><td>18% of 10800</td><td class="num">Rs.1944.00</td></tr>
+  <tr class="total"><td>Total</td><td>10800 + 1944</td><td class="num">Rs.12744.00</td></tr>
+</table>
+</div>
+
+<div class="avoid-break">
+<h3>Example D: car as in A, but used 4 days (1 day late)</h3>
+<table>
+  <tr><th>Step</th><th>Calculation</th><th class="num">Amount</th></tr>
+  <tr><td>Rent</td><td>1500 x 4 actual days</td><td class="num">Rs.6000.00</td></tr>
+  <tr><td>Late penalty</td><td>1 extra day x 50% of 1500</td><td class="num">Rs.750.00</td></tr>
+  <tr><td>Insurance</td><td>250 x 4 actual days</td><td class="num">Rs.1000.00</td></tr>
+  <tr><td>Subtotal</td><td>6000 + 750 + 1000</td><td class="num">Rs.7750.00</td></tr>
+  <tr><td>GST</td><td>18% of 7750</td><td class="num">Rs.1395.00</td></tr>
+  <tr class="total"><td>Total</td><td>7750 + 1395</td><td class="num">Rs.9145.00</td></tr>
+</table>
+</div>
+<p>All four examples are checked automatically by <code>SelfCheck</code>. It also checks a SILVER customer
+on example A: subtotal 5250, minus 5% (262.50) = 4987.50, plus GST 897.75 = <b>Rs.5885.25</b>.</p>
+</div>
+
+<!-- ============================ 9. COMPILE AND RUN ============================ -->
+<div class="new-page">
+<h1>8. How to Compile and Run</h1>
+<p>Requirement: JDK 17 or newer. On Windows, run the commands in <b>Git Bash</b> from the project folder.</p>
+<h3>Easy way (scripts)</h3>
+<pre class="cmd">bash run.sh            # compile everything into out/ and start the menu
+bash test.sh           # compile everything and run SelfCheck with assertions on</pre>
+<h3>Manual commands (what the scripts do)</h3>
+<pre class="cmd">rm -rf out
+mkdir -p out
+javac --release 17 -Xlint:all -d out $(find src -name "*.java")
+java -cp out com.gaadigo.Main
+java -ea -cp out com.gaadigo.SelfCheck</pre>
+<h3>Replay the recorded demo</h3>
+<pre class="cmd">bash run.sh --echo &lt; docs/demo-input.txt</pre>
+<p><code>--echo</code> prints every typed line, so the recorded output shows what was entered.</p>
+<div class="note"><b>Note for this PC:</b> an old Java 8 comes first in the system PATH. The scripts therefore use
+<code>$JAVA_HOME/bin/javac</code> and <code>$JAVA_HOME/bin/java</code> when <code>JAVA_HOME</code> is set.
+Here <code>JAVA_HOME</code> points to the JDK 17 folder.</div>
+
+<h3>Folder structure</h3>
+<pre class="cmd">java_mini_project/
+  run.sh, test.sh
+  src/com/gaadigo/              Main.java, SelfCheck.java
+  src/com/gaadigo/model/        Vehicle, Car, Bike, Truck, Customer, Rental,
+                                FuelType, MembershipTier
+  src/com/gaadigo/contracts/    Insurable, Trackable
+  src/com/gaadigo/exceptions/   VehicleNotAvailableException, InvalidInputException
+  src/com/gaadigo/service/      RentalAgency
+  src/com/gaadigo/util/         InvoicePrinter
+  docs/                         GaadiGo-Report.pdf, sample-run.txt, demo-input.txt
+  invoices/                     INV-1001.txt ... (created when vehicles are returned)
+  out/                          compiled .class files</pre>
+
+<h3>Expected SelfCheck output</h3>
+<pre class="output">PASS  Example A: total Rs.6195.00
+PASS  Example B: total Rs.3221.40
+PASS  Example C: total Rs.12744.00
+PASS  Example D: total Rs.9145.00
+PASS  Overloading, overriding and pricing rules
+PASS  Membership discount and tier upgrades
+PASS  Custom exception and constructor validation
+
+ALL CHECKS PASSED (46 checks)</pre>
+</div>
+
+<!-- ============================ 10. SAMPLE OUTPUT ============================ -->
+<div class="new-page">
+<h1>9. Sample Output (from docs/sample-run.txt)</h1>
+<p>These are excerpts from a real run (<code>bash run.sh --echo &lt; docs/demo-input.txt</code>).
+The menu that is printed between actions is not repeated here.</p>
+
+<h3>Vehicle list (option 1)</h3>
+<pre class="output" style="font-size:7.4pt" data-sample-from="Available vehicles:" data-sample-lines="9">Available vehicles:
+----------------------------------------------------------------------
+CAR-101   | Mahindra XUV700              | Rs.1500.00/day | Available | 7 seats, DIESEL
+CAR-102   | Tata Nexon EV                | Rs.1500.00/day | Available | 5 seats, EV
+BIKE-201  | Honda Activa 6G              | Rs. 400.00/day | Available | 110 cc
+BIKE-202  | Royal Enfield Classic 350    | Rs. 400.00/day | Available | 349 cc
+TRK-301   | Tata Ace Gold                | Rs.3000.00/day | Available | 0.75 t | GPS: 19.0760 N, 72.8777 E (Mumbai depot)
+TRK-302   | Ashok Leyland Ecomet 1615    | Rs.3000.00/day | Available | 12.0 t | GPS: 19.0760 N, 72.8777 E (Mumbai depot)
+----------------------------------------------------------------------</pre>
+
+<h3>Renting an already-rented vehicle (custom exception)</h3>
+<pre class="output" data-sample-from="Customer ID (e.g. CUST-501): CUST-501" data-sample-occurrence="2" data-sample-lines="3">Customer ID (e.g. CUST-501): CUST-501
+Vehicle ID (e.g. CAR-101): CAR-101
+Not available: Vehicle CAR-101 (Mahindra XUV700) is already rented. Please choose another vehicle.</pre>
+
+<h3>Invalid input does not crash the program</h3>
+<pre class="output" data-sample-from="Enter your choice: abc" data-sample-lines="2">Enter your choice: abc
+Invalid input: 'abc' is not a whole number</pre>
+<pre class="output" data-sample-from="Number of days to book: -2" data-sample-lines="2">Number of days to book: -2
+Invalid input: Days must be greater than 0 (you typed -2)</pre>
+<pre class="output" data-sample-from="Km driven: abc" data-sample-lines="2">Km driven: abc
+Invalid input: 'abc' is not a whole number</pre>
+
+<div class="avoid-break">
+<h3>Late return with the full invoice (car booked 3 days, used 4)</h3>
+<pre class="output" data-sample-from="Vehicle ID to return: CAR-101" data-sample-lines="23">Vehicle ID to return: CAR-101
+Rented by Ankit Verma, booked for 3 day(s).
+Days actually used: 4
++------------------------------------------------+
+|        GaadiGo Vehicle Rental - INVOICE        |
+| Invoice  : INV-1001                            |
++------------------------------------------------+
+| Customer : Ankit Verma (CUST-503)              |
+| Tier     : REGULAR                             |
+| Vehicle  : CAR-101 Mahindra XUV700             |
+| Days     : booked 3, used 4 (1 late)           |
++------------------------------------------------+
+| Rent                            Rs.    7200.00 |
+| Late penalty                    Rs.     750.00 |
+| Insurance                       Rs.    1000.00 |
+| Subtotal                        Rs.    8950.00 |
+| Less membership discount (0%)   Rs.       0.00 |
+| Amount after discount           Rs.    8950.00 |
+| GST (18%)                       Rs.    1611.00 |
++------------------------------------------------+
+| TOTAL                           Rs.   10561.00 |
++------------------------------------------------+
+Invoice saved to invoices/INV-1001.txt</pre>
+</div>
+
+<h3>Tier upgrade after a return</h3>
+<pre class="output" data-sample-from="Invoice saved to invoices/INV-1003.txt" data-sample-lines="2">Invoice saved to invoices/INV-1003.txt
+Tier upgraded! Priya Nair is now SILVER (5% off future rentals).</pre>
+
+<h3>Agency summary (option 8)</h3>
+<pre class="output" data-sample-from="Agency summary - GaadiGo" data-sample-lines="8">Agency summary - GaadiGo
+----------------------------------------------------------------------
+Total rentals     : 3 (0 still active)
+Total revenue     : Rs.26526.40 (returned rentals, incl. GST)
+Most rented       : CAR-101 Mahindra XUV700 (1 time(s))
+Fleet             : 6 vehicles, 6 available
+Customers         : 3
+----------------------------------------------------------------------</pre>
+</div>
+
+<!-- ============================ 11. LIMITATIONS ============================ -->
+<div class="new-page">
+<h1>10. Limitations</h1>
+<ul>
+  <li><b>Data is lost on exit.</b> Vehicles, customers and rentals are kept in <code>ArrayList</code> and
+      <code>HashMap</code> objects in memory. When the program ends they are gone, and the demo data is loaded
+      again on the next start. Only the invoice text files stay on disk.</li>
+  <li><b>double is used for money.</b> <code>double</code> stores numbers in binary, so many decimal
+      values cannot be stored exactly; for example <code>0.1 + 0.2</code> gives <code>0.30000000000000004</code>.
+      The program rounds each amount to 2 decimals (paise) with <code>Math.round</code>, which is good enough
+      for this project. Real billing systems use <code>BigDecimal</code>, which stores decimal digits exactly
+      and lets you choose the rounding rule (for example HALF_UP), so no paisa is ever lost or invented.</li>
+  <li><b>No real dates.</b> The user types the number of days booked and used. The program does not know
+      the actual pick-up and return dates or times, so it cannot check them or charge by the hour.</li>
+  <li><b>Invoice numbers restart at INV-1001</b> every time the program starts, so a new run overwrites
+      invoice files from an earlier run.</li>
+  <li><b>Customer list order is not fixed.</b> Customers are stored in a <code>HashMap</code>, which does not
+      keep insertion order, so option 7 may list them in any order.</li>
+  <li><b>Fake GPS.</b> <code>getGpsLocation()</code> returns a fixed text; there is no real tracking.</li>
+  <li><b>Single user, console only.</b> There is no login, no staff/admin roles and no graphical screen.</li>
+</ul>
+
+<h1 style="margin-top:22px">11. Future Scope</h1>
+<ul>
+  <li><b>Database with JDBC:</b> store vehicles, customers and rentals in a database such as MySQL, so data
+      survives a restart and invoice numbers continue.</li>
+  <li><b>GUI with JavaFX:</b> windows, forms and tables instead of a text menu.</li>
+  <li><b>Real dates with LocalDate / LocalDateTime:</b> record the actual pick-up and return dates and
+      calculate days (and late days) automatically.</li>
+  <li><b>BigDecimal for money</b> with a fixed rounding rule.</li>
+  <li><b>Online booking and payment,</b> availability calendars and SMS/e-mail invoices.</li>
+  <li><b>Real GPS tracking</b> for trucks through a tracking device or service.</li>
+</ul>
+</div>
+
+<!-- ============================ 12. VIVA ============================ -->
+<div class="new-page">
+<h1>12. Viva Questions and Answers</h1>
+
+<div class="qa"><div class="q">1. Why is Vehicle an abstract class and not an interface?</div>
+<div class="a">Every vehicle has the same data (id, brand, model, baseDailyRate, available, timesRented) and some
+shared code (<code>toString()</code>, <code>getLatePenaltyPerDay()</code>, <code>calculateRentForTrip()</code>) and a
+constructor that validates the data. An interface cannot hold instance fields or constructors. So Vehicle is an
+abstract class (IS-A relationship), and interfaces are used for optional abilities (Insurable, Trackable).</div></div>
+
+<div class="qa"><div class="q">2. What is the difference between overloading and overriding? Use Truck.</div>
+<div class="a">Overloading: Truck has <code>calculateRent(int days)</code> and <code>calculateRent(int days, int km)</code>,
+the same name with different parameters, and the compiler chooses one from the arguments (compile-time polymorphism).
+Overriding: Truck's <code>calculateRent(int days)</code> replaces the abstract method of Vehicle with the same
+signature, and Java chooses it at run time from the real object (runtime polymorphism).</div></div>
+
+<div class="qa"><div class="q">3. Why is instanceof used in billing?</div>
+<div class="a">Insurance is not part of Vehicle, because a Bike cannot be insured. Rental only holds a
+<code>Vehicle</code> reference, so in <code>calculateInsurance()</code> it checks
+<code>vehicle instanceof Insurable</code> and then casts to call <code>getInsurancePerDay()</code> and
+<code>isInsuranceMandatory()</code>. It is used only once; everywhere else polymorphism is used.</div></div>
+
+<div class="qa"><div class="q">4. Where exactly is runtime polymorphism used?</div>
+<div class="a"><code>RentalAgency.estimateRent()</code> calls <code>vehicle.calculateRent(days)</code> on a Vehicle
+reference, and <code>Rental.closeRental()</code> calls <code>vehicle.calculateRentForTrip(days, km)</code>. Printing the
+<code>List&lt;Vehicle&gt;</code> also calls each object's own <code>toString()</code>.</div></div>
+
+<div class="qa"><div class="q">5. Truck implements two interfaces. Why can it not extend two classes?</div>
+<div class="a">Java allows only one parent class, to avoid confusion when two parents have the same field or method
+(the "diamond problem"). Interfaces only declare methods, so a class can implement many of them. Truck extends
+Vehicle and implements Insurable and Trackable.</div></div>
+
+<div class="qa"><div class="q">6. Why is VehicleNotAvailableException a checked exception?</div>
+<div class="a">Trying to rent a vehicle that is already rented is a normal situation that the caller must handle.
+Because it extends <code>Exception</code>, the compiler forces the code to catch it or declare it with
+<code>throws</code>. Main catches it and prints the message, and the menu continues.</div></div>
+
+<div class="qa"><div class="q">7. What does the finally block in Main do?</div>
+<div class="a">It always runs, whether the user chose 0 to exit or the input ended (NoSuchElementException).
+It closes the Scanner and prints "Scanner closed. Program ended.".</div></div>
+
+<div class="qa"><div class="q">8. How are IDs like CAR-101 generated? Why is generateId() static?</div>
+<div class="a">Each class has <code>private static int nextIdNumber</code>, which is one counter shared by all
+objects of that class. <code>generateId()</code> builds the ID and increases the counter. It is called inside
+<code>super(generateId(), ...)</code>, before the object is fully created, and only static methods may be
+called there.</div></div>
+
+<div class="qa"><div class="q">9. Where is composition used?</div>
+<div class="a">Rental has the fields <code>private final Customer customer</code> and
+<code>private final Vehicle vehicle</code>, so a Rental HAS-A Customer and HAS-A Vehicle. The constructor refuses
+null, so a rental can never exist without them. (Strictly, the customer and vehicle live on after the rental,
+which UML would call aggregation; in Java both are HAS-A relationships through object fields.)</div></div>
+
+<div class="qa"><div class="q">10. Why are prices declared as static final constants?</div>
+<div class="a"><code>final</code> means the value cannot change and <code>static</code> means only one copy exists
+for the class. Names like <code>Truck.RATE_PER_KM</code> make formulas readable, and a price is changed in only one
+place.</div></div>
+
+<div class="qa"><div class="q">11. How does the program avoid crashing when the user types "abc" or -2?</div>
+<div class="a">All input goes through <code>readLine()</code>, which uses <code>nextLine()</code>.
+<code>readInt()</code> calls <code>Integer.parseInt</code> inside try/catch and turns
+<code>NumberFormatException</code> into <code>InvalidInputException</code>. <code>readPositiveInt()</code> rejects 0
+and negative numbers. The menu loop catches the exception, prints the message and shows the menu again.</div></div>
+
+<div class="qa"><div class="q">12. Why nextLine() and not nextInt()?</div>
+<div class="a"><code>nextInt()</code> throws <code>InputMismatchException</code> on text and leaves the bad text
+in the buffer (which can cause an endless loop). It also leaves the Enter key behind, which confuses the next
+<code>nextLine()</code>. Reading the whole line and parsing it ourselves is simpler and safer.</div></div>
+
+<div class="qa"><div class="q">13. How does the loyalty tier work, and which tier is used on the bill?</div>
+<div class="a">After each return, <code>RentalAgency.returnVehicle()</code> calls
+<code>customer.recordCompletedRental()</code>: 3 or more rentals = SILVER, 6 or more = GOLD. The bill is calculated
+first with the tier the customer had at that moment (stored as <code>billedTier</code>), then the tier is
+updated, and Main prints "Tier upgraded!". The new discount applies from the next rental.</div></div>
+
+<div class="qa"><div class="q">14. Why does the enum MembershipTier have a constructor and a field?</div>
+<div class="a">Each constant carries its own discount percent: <code>SILVER(5)</code> calls the private enum
+constructor with 5. Billing simply calls <code>getDiscountPercent()</code>. Enum constructors are private, so no new
+tiers can be created at run time.</div></div>
+
+<div class="qa"><div class="q">15. Explain the bill of example D (late return).</div>
+<div class="a">Booked 3, used 4. Rent is for 4 actual days: 1500 x 4 = 6000. One extra day: penalty 50% of 1500 = 750.
+Insurance for 4 days: 250 x 4 = 1000. Subtotal 7750, REGULAR discount 0, GST 18% = 1395, total Rs.9145.00.</div></div>
+</div>
+
+</body>
+</html>
