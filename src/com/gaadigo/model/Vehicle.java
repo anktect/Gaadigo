@@ -117,7 +117,7 @@ public abstract class Vehicle {
         } else {
             status = "Rented";
         }
-        return String.format("%-9s | %-28s | Rs.%.2f/day | %-9s",
+        return String.format("%-9s | %-28s | Rs.%7.2f/day | %-9s",
                 id, getName(), baseDailyRate, status);
     }
 }

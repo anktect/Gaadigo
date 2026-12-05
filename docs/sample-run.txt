@@ -1,0 +1,334 @@
+Welcome to GaadiGo - Vehicle Rental System
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: 1
+Available vehicles:
+----------------------------------------------------------------------
+CAR-101   | Mahindra XUV700              | Rs.1500.00/day | Available | 7 seats, DIESEL
+CAR-102   | Tata Nexon EV                | Rs.1500.00/day | Available | 5 seats, EV
+BIKE-201  | Honda Activa 6G              | Rs. 400.00/day | Available | 110 cc
+BIKE-202  | Royal Enfield Classic 350    | Rs. 400.00/day | Available | 349 cc
+TRK-301   | Tata Ace Gold                | Rs.3000.00/day | Available | 0.75 t | GPS: 19.0760 N, 72.8777 E (Mumbai depot)
+TRK-302   | Ashok Leyland Ecomet 1615    | Rs.3000.00/day | Available | 12.0 t | GPS: 19.0760 N, 72.8777 E (Mumbai depot)
+----------------------------------------------------------------------
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: 3
+Customer name: Ankit Verma
+Phone (10 digits): 9988776655
+Registered: CUST-503  | Ankit Verma        | 9988776655 | REGULAR (0% off) | 0 completed rentals
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: 4
+Customer ID (e.g. CUST-501): CUST-503
+Vehicle ID (e.g. CAR-101): CAR-101
+Number of days to book: 3
+Add optional insurance at Rs.250.00/day? (y/n): y
+Rental confirmed: CAR-101 Mahindra XUV700 for Ankit Verma, 3 day(s).
+Estimated rent: Rs.5400.00 (before insurance, discount and GST)
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: 4
+Customer ID (e.g. CUST-501): CUST-501
+Vehicle ID (e.g. CAR-101): TRK-302
+Number of days to book: 2
+Note: truck insurance is mandatory at Rs.500.00/day, and Rs.12.00 per km is charged on return.
+Rental confirmed: TRK-302 Ashok Leyland Ecomet 1615 for Rahul Sharma, 2 day(s).
+Estimated rent: Rs.8000.00 (before insurance, discount and GST)
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: 4
+Customer ID (e.g. CUST-501): CUST-501
+Vehicle ID (e.g. CAR-101): CAR-101
+Not available: Vehicle CAR-101 (Mahindra XUV700) is already rented. Please choose another vehicle.
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: abc
+Invalid input: 'abc' is not a whole number
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: 4
+Customer ID (e.g. CUST-501): CUST-502
+Vehicle ID (e.g. CAR-101): BIKE-202
+Number of days to book: -2
+Invalid input: Days must be greater than 0 (you typed -2)
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: 4
+Customer ID (e.g. CUST-501): CUST-502
+Vehicle ID (e.g. CAR-101): BIKE-202
+Number of days to book: 7
+Add a helmet at Rs.50.00/day? (y/n): y
+Rental confirmed: BIKE-202 Royal Enfield Classic 350 for Priya Nair, 7 day(s).
+Estimated rent: Rs.2380.00 (before insurance, discount and GST)
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: 5
+Vehicle ID to return: CAR-101
+Rented by Ankit Verma, booked for 3 day(s).
+Days actually used: 4
++------------------------------------------------+
+|        GaadiGo Vehicle Rental - INVOICE        |
+| Invoice  : INV-1001                            |
++------------------------------------------------+
+| Customer : Ankit Verma (CUST-503)              |
+| Tier     : REGULAR                             |
+| Vehicle  : CAR-101 Mahindra XUV700             |
+| Days     : booked 3, used 4 (1 late)           |
++------------------------------------------------+
+| Rent                            Rs.    7200.00 |
+| Late penalty                    Rs.     750.00 |
+| Insurance                       Rs.    1000.00 |
+| Subtotal                        Rs.    8950.00 |
+| Less membership discount (0%)   Rs.       0.00 |
+| Amount after discount           Rs.    8950.00 |
+| GST (18%)                       Rs.    1611.00 |
++------------------------------------------------+
+| TOTAL                           Rs.   10561.00 |
++------------------------------------------------+
+Invoice saved to invoices/INV-1001.txt
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: 5
+Vehicle ID to return: TRK-302
+Rented by Rahul Sharma, booked for 2 day(s).
+Days actually used: 2
+Km driven: abc
+Invalid input: 'abc' is not a whole number
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: 5
+Vehicle ID to return: TRK-302
+Rented by Rahul Sharma, booked for 2 day(s).
+Days actually used: 2
+Km driven: 150
++------------------------------------------------+
+|        GaadiGo Vehicle Rental - INVOICE        |
+| Invoice  : INV-1002                            |
++------------------------------------------------+
+| Customer : Rahul Sharma (CUST-501)             |
+| Tier     : REGULAR                             |
+| Vehicle  : TRK-302 Ashok Leyland Ecomet 1615   |
+| Days     : booked 2, used 2                    |
+| Km       : 150                                 |
++------------------------------------------------+
+| Rent                            Rs.    9800.00 |
+| Late penalty                    Rs.       0.00 |
+| Insurance                       Rs.    1000.00 |
+| Subtotal                        Rs.   10800.00 |
+| Less membership discount (0%)   Rs.       0.00 |
+| Amount after discount           Rs.   10800.00 |
+| GST (18%)                       Rs.    1944.00 |
++------------------------------------------------+
+| TOTAL                           Rs.   12744.00 |
++------------------------------------------------+
+Invoice saved to invoices/INV-1002.txt
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: 5
+Vehicle ID to return: BIKE-202
+Rented by Priya Nair, booked for 7 day(s).
+Days actually used: 7
++------------------------------------------------+
+|        GaadiGo Vehicle Rental - INVOICE        |
+| Invoice  : INV-1003                            |
++------------------------------------------------+
+| Customer : Priya Nair (CUST-502)               |
+| Tier     : REGULAR                             |
+| Vehicle  : BIKE-202 Royal Enfield Classic 350  |
+| Days     : booked 7, used 7                    |
++------------------------------------------------+
+| Rent                            Rs.    2380.00 |
+| Helmet                          Rs.     350.00 |
+| Late penalty                    Rs.       0.00 |
+| Insurance                       Rs.       0.00 |
+| Subtotal                        Rs.    2730.00 |
+| Less membership discount (0%)   Rs.       0.00 |
+| Amount after discount           Rs.    2730.00 |
+| GST (18%)                       Rs.     491.40 |
++------------------------------------------------+
+| TOTAL                           Rs.    3221.40 |
++------------------------------------------------+
+Invoice saved to invoices/INV-1003.txt
+Tier upgraded! Priya Nair is now SILVER (5% off future rentals).
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: 6
+Type (CAR / BIKE / TRUCK): TRUCK
+Vehicles of type TRUCK:
+----------------------------------------------------------------------
+TRK-301   | Tata Ace Gold                | Rs.3000.00/day | Available | 0.75 t | GPS: 19.0760 N, 72.8777 E (Mumbai depot)
+TRK-302   | Ashok Leyland Ecomet 1615    | Rs.3000.00/day | Available | 12.0 t | GPS: 19.0760 N, 72.8777 E (Mumbai depot)
+----------------------------------------------------------------------
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: 7
+Registered customers:
+  CUST-503  Ankit Verma
+  CUST-502  Priya Nair
+  CUST-501  Rahul Sharma
+Customer ID: CUST-502
+----------------------------------------------------------------------
+CUST-502  | Priya Nair         | 9123456780 | SILVER  (5% off) | 3 completed rentals
+  INV-1003 | BIKE-202  Royal Enfield Classic 350    | booked 7, used 7 day(s) | Rs.3221.40
+----------------------------------------------------------------------
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: 8
+Agency summary - GaadiGo
+----------------------------------------------------------------------
+Total rentals     : 3 (0 still active)
+Total revenue     : Rs.26526.40 (returned rentals, incl. GST)
+Most rented       : CAR-101 Mahindra XUV700 (1 time(s))
+Fleet             : 6 vehicles, 6 available
+Customers         : 3
+----------------------------------------------------------------------
+
+=============== GaadiGo Menu ===============
+1. Show available vehicles
+2. Show all vehicles
+3. Register customer
+4. Rent a vehicle
+5. Return a vehicle
+6. Search by type
+7. Customer history and tier
+8. Agency summary
+0. Exit
+Enter your choice: 0
+Thank you for using GaadiGo. Goodbye!
+Scanner closed. Program ended.

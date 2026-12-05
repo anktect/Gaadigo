@@ -38,7 +38,7 @@ public class InvoicePrinter {
     public static String buildInvoice(Rental rental) {
         StringBuilder text = new StringBuilder();
         text.append(BORDER).append("\n");
-        text.append(textLine("          GaadiGo Vehicle Rental - INVOICE"));
+        text.append(textLine("       GaadiGo Vehicle Rental - INVOICE"));
         text.append(textLine("Invoice  : " + rental.getInvoiceId()));
         text.append(BORDER).append("\n");
         text.append(textLine("Customer : " + rental.getCustomer().getName()
