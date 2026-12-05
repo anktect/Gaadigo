@@ -1062,9 +1062,11 @@ java -ea -cp out com.gaadigo.SelfCheck</pre>
 <h3>Replay the recorded demo</h3>
 <pre class="cmd">bash run.sh --echo &lt; docs/demo-input.txt</pre>
 <p><code>--echo</code> prints every typed line, so the recorded output shows what was entered.</p>
-<div class="note"><b>Note for this PC:</b> an old Java 8 comes first in the system PATH. The scripts therefore use
-<code>$JAVA_HOME/bin/javac</code> and <code>$JAVA_HOME/bin/java</code> when <code>JAVA_HOME</code> is set.
-Here <code>JAVA_HOME</code> points to the JDK 17 folder.</div>
+<div class="note"><b>Which Java is used:</b> when <code>JAVA_HOME</code> is set, the scripts use
+<code>$JAVA_HOME/bin/javac</code> and <code>$JAVA_HOME/bin/java</code>, so an older Java on the PATH is never
+picked by mistake. On the development PC, <code>JAVA_HOME</code> points to Eclipse Temurin JDK 17
+(<code>C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot</code>). Check with
+<code>java -version</code> and <code>javac -version</code>: both must report 17.</div>
 
 <h3>Folder structure</h3>
 <pre class="cmd">java_mini_project/
