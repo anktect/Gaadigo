@@ -12,6 +12,7 @@ import java.net.InetSocketAddress;
 /**
  * WHAT: Starts GaadiGo as a website at http://localhost:8080 using the web server that
  *       comes with the JDK (com.sun.net.httpserver), so nothing extra is installed.
+ *       It opens in user mode; the page can switch to admin mode (no login - proof of concept).
  * OOP: COMPOSITION - the server holds two handler objects. Both are used through the
  *      HttpHandler INTERFACE, so the server does not care which class answers a request.
  */
@@ -31,6 +32,7 @@ public class WebServer {
 
         RentalAgency agency = new RentalAgency("GaadiGo");
         DemoData.load(agency);
+        DemoData.loadFullFleet(agency);   // 100 more vehicles for the website
 
         try {
             // Loopback address only: the site opens on this computer and nowhere else.

@@ -2,10 +2,11 @@ package com.gaadigo.model;
 
 /**
  * WHAT: The common parent of Car, Bike and Truck. Holds what every vehicle has
- *       (ID, brand, model, base daily rate, availability).
+ *       (ID, brand, model, class, base daily rate, availability).
  * OOP: ABSTRACTION - the class is abstract (you cannot create a plain "Vehicle")
  *      and calculateRent() is abstract, so every subclass must give its own formula.
  *      ENCAPSULATION - all fields are private; they are read through getters.
+ *      COMPOSITION - every vehicle HAS-A Segment (Standard, Comfort, Premium or Luxury).
  */
 public abstract class Vehicle {
 
@@ -15,6 +16,7 @@ public abstract class Vehicle {
     private final String id;
     private final String brand;
     private final String model;
+    private final Segment segment;
     private final double baseDailyRate;
     private boolean available;
     private boolean inMaintenance;
@@ -22,22 +24,28 @@ public abstract class Vehicle {
 
     /**
      * Called by subclasses through super(...). Validates the data before storing it.
+     * standardRate is the type's normal rate (for example Rs.1500 for a car); the segment
+     * turns it into this vehicle's own daily rate.
      * OOP: Constructor chaining (Car/Bike/Truck call this) + validation (encapsulation).
      */
-    protected Vehicle(String id, String brand, String model, double baseDailyRate) {
+    protected Vehicle(String id, String brand, String model, double standardRate, Segment segment) {
         if (brand == null || brand.trim().isEmpty()) {
             throw new IllegalArgumentException("Brand cannot be empty");
         }
         if (model == null || model.trim().isEmpty()) {
             throw new IllegalArgumentException("Model cannot be empty");
         }
-        if (baseDailyRate <= 0) {
+        if (standardRate <= 0) {
             throw new IllegalArgumentException("Base daily rate must be greater than 0");
+        }
+        if (segment == null) {
+            throw new IllegalArgumentException("Vehicle class is required");
         }
         this.id = id;
         this.brand = brand.trim();
         this.model = model.trim();
-        this.baseDailyRate = baseDailyRate;
+        this.segment = segment;
+        this.baseDailyRate = segment.applyTo(standardRate);
         this.available = true;
         this.timesRented = 0;
     }
@@ -69,6 +77,22 @@ public abstract class Vehicle {
         return calculateRent(days);
     }
 
+    /**
+     * true for electric vehicles. Most vehicles are not, so the default is false;
+     * Car overrides it. OOP: a normal method that a subclass may OVERRIDE.
+     */
+    public boolean isElectric() {
+        return false;
+    }
+
+    /**
+     * Where the vehicle is. Most vehicles wait in the yard; Truck overrides this with
+     * its GPS location (from the Trackable interface).
+     */
+    public String getLocation() {
+        return "GaadiGo yard, Mumbai";
+    }
+
     // Late penalty for ONE extra day: 50% of the base daily rate.
     public double getLatePenaltyPerDay() {
         return baseDailyRate * LATE_PENALTY_RATE;
@@ -88,6 +112,10 @@ public abstract class Vehicle {
 
     public String getName() {
         return brand + " " + model;
+    }
+
+    public Segment getSegment() {
+        return segment;
     }
 
     public double getBaseDailyRate() {

@@ -4,7 +4,7 @@ import com.gaadigo.contracts.Insurable;
 import com.gaadigo.contracts.Trackable;
 
 /**
- * WHAT: A truck. Rs.3000/day + Rs.12 per km + Rs.1000/day if capacity is over 10 tonnes.
+ * WHAT: A truck. Rs.3000/day for Standard class (more for higher classes) + Rs.12 per km + Rs.1000/day if capacity is over 10 tonnes.
  *       Insurance is mandatory at Rs.500/day. Has a (fake) GPS location.
  * OOP: INHERITANCE (extends Vehicle), MULTIPLE INTERFACES (Insurable AND Trackable),
  *      OVERLOADING (two calculateRent methods with different parameters).
@@ -24,9 +24,14 @@ public class Truck extends Vehicle implements Insurable, Trackable {
 
     private final double capacityTonnes;
 
-    // OOP: super(...) constructor chaining + validation.
+    // A Standard-class truck. OOP: this(...) calls the constructor below (overloading).
     public Truck(String brand, String model, double capacityTonnes) {
-        super(generateId(), brand, model, BASE_RATE_PER_DAY);
+        this(brand, model, capacityTonnes, Segment.STANDARD);
+    }
+
+    // OOP: super(...) constructor chaining + validation.
+    public Truck(String brand, String model, double capacityTonnes, Segment segment) {
+        super(generateId(), brand, model, BASE_RATE_PER_DAY, segment);
         if (capacityTonnes <= 0) {
             throw new IllegalArgumentException("Capacity must be greater than 0 tonnes");
         }
@@ -61,7 +66,7 @@ public class Truck extends Vehicle implements Insurable, Trackable {
         if (km < 0) {
             throw new IllegalArgumentException("Km cannot be negative");
         }
-        double dailyRate = BASE_RATE_PER_DAY;
+        double dailyRate = getBaseDailyRate();   // Rs.3000 for a Standard truck
         if (capacityTonnes > HEAVY_LOAD_LIMIT_TONNES) {
             dailyRate = dailyRate + HEAVY_LOAD_EXTRA_PER_DAY;
         }
@@ -100,10 +105,16 @@ public class Truck extends Vehicle implements Insurable, Trackable {
         return FAKE_GPS_LOCATION;
     }
 
-    // OOP: overrides the abstract getDetails() from Vehicle; includes the GPS location (Trackable).
+    // OOP: overrides the abstract getDetails() from Vehicle.
     @Override
     public String getDetails() {
-        return capacityTonnes + " tonnes, GPS: " + getGpsLocation();
+        return capacityTonnes + " tonnes";
+    }
+
+    // OOP: OVERRIDES Vehicle.getLocation() - a truck reports its GPS position (Trackable).
+    @Override
+    public String getLocation() {
+        return "GPS: " + getGpsLocation();
     }
 
     public double getCapacityTonnes() {

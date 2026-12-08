@@ -3,7 +3,7 @@ package com.gaadigo.model;
 import com.gaadigo.contracts.Insurable;
 
 /**
- * WHAT: A car. Rs.1500/day, +Rs.300/day for a 7-seater, 5% green discount for EVs.
+ * WHAT: A car. Rs.1500/day for Standard class (more for higher classes), +Rs.300/day for a 7-seater, 5% green discount for EVs.
  *       Insurance is optional at Rs.250/day.
  * OOP: INHERITANCE (extends Vehicle), INTERFACE (implements Insurable),
  *      STATIC counter for IDs, FINAL constants for prices.
@@ -24,11 +24,19 @@ public class Car extends Vehicle implements Insurable {
     private final FuelType fuelType;
 
     /**
-     * Creates a car with an automatic ID.
-     * OOP: super(...) - constructor chaining to Vehicle's constructor.
+     * Creates a Standard-class car with an automatic ID.
+     * OOP: this(...) - calls the other constructor below (constructor OVERLOADING + chaining).
      */
     public Car(String brand, String model, int seats, FuelType fuelType) {
-        super(generateId(), brand, model, BASE_RATE_PER_DAY);
+        this(brand, model, seats, fuelType, Segment.STANDARD);
+    }
+
+    /**
+     * Creates a car of any class (Standard, Comfort, Premium or Luxury).
+     * OOP: super(...) - constructor chaining to Vehicle's constructor.
+     */
+    public Car(String brand, String model, int seats, FuelType fuelType, Segment segment) {
+        super(generateId(), brand, model, BASE_RATE_PER_DAY, segment);
         if (seats < 2 || seats > SEVEN_SEATER_SEATS) {
             throw new IllegalArgumentException("Seats must be between 2 and " + SEVEN_SEATER_SEATS);
         }
@@ -55,7 +63,7 @@ public class Car extends Vehicle implements Insurable {
         if (days <= 0) {
             throw new IllegalArgumentException("Days must be greater than 0");
         }
-        double dailyRate = BASE_RATE_PER_DAY;
+        double dailyRate = getBaseDailyRate();   // Rs.1500 for a Standard car
         if (seats >= SEVEN_SEATER_SEATS) {
             dailyRate = dailyRate + SEVEN_SEATER_EXTRA_PER_DAY;
         }
@@ -69,6 +77,12 @@ public class Car extends Vehicle implements Insurable {
     @Override
     public String getType() {
         return TYPE;
+    }
+
+    // OOP: OVERRIDES Vehicle.isElectric() - only a car can be an EV in this project.
+    @Override
+    public boolean isElectric() {
+        return fuelType == FuelType.EV;
     }
 
     // From Insurable: car insurance costs Rs.250 per day.

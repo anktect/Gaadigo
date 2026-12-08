@@ -1,6 +1,10 @@
 package com.gaadigo;
 
+import com.gaadigo.access.Account;
+import com.gaadigo.access.Permission;
+import com.gaadigo.access.Role;
 import com.gaadigo.contracts.Trackable;
+import com.gaadigo.exceptions.AccessDeniedException;
 import com.gaadigo.exceptions.InvalidInputException;
 import com.gaadigo.exceptions.VehicleNotAvailableException;
 import com.gaadigo.model.Bike;
@@ -9,6 +13,7 @@ import com.gaadigo.model.Customer;
 import com.gaadigo.model.FuelType;
 import com.gaadigo.model.MembershipTier;
 import com.gaadigo.model.Rental;
+import com.gaadigo.model.Segment;
 import com.gaadigo.model.Truck;
 import com.gaadigo.model.Vehicle;
 import com.gaadigo.service.RentalAgency;
@@ -45,6 +50,8 @@ public class SelfCheck {
         silverDiscountAndTierUpgrade();
         exceptionsAndValidation();
         maintenanceAndPreview();
+        vehicleClasses();
+        rolesAndPermissions();
 
         System.out.println();
         System.out.println("ALL CHECKS PASSED (" + checksPassed + " checks)");
@@ -260,5 +267,61 @@ public class SelfCheck {
         }
         checkTrue("A rented bike cannot go to maintenance", rejected);
         System.out.println("PASS  Maintenance mode and price preview");
+    }
+
+    // Vehicle classes change the daily rate; Standard keeps the brief's numbers.
+    private static void vehicleClasses() {
+        Car standard = new Car("Maruti", "Swift", 5, FuelType.PETROL);
+        Car comfort = new Car("Hyundai", "Creta", 5, FuelType.DIESEL, Segment.COMFORT);
+        Car luxury7 = new Car("Toyota", "Fortuner", 7, FuelType.DIESEL, Segment.LUXURY);
+        Bike premiumBike = new Bike("KTM", "390 Duke", 399, Segment.PREMIUM);
+        Truck comfortHeavy = new Truck("Tata", "Signa", 12.5, Segment.COMFORT);
+
+        checkTrue("Old constructor gives a Standard car", standard.getSegment() == Segment.STANDARD);
+        check("Standard car keeps Rs.1500 a day", standard.calculateRent(1), 1500.00);
+        check("Comfort car is 130% (1950 a day)", comfort.calculateRent(1), 1950.00);
+        check("Luxury 7-seater: 4200 + 300 extra", luxury7.calculateRent(1), 4500.00);
+        check("Premium bike 7 days: 720 x 7 less 15%", premiumBike.calculateRent(7), 4284.00);
+        check("Comfort heavy truck: 3900 + 1000 a day", comfortHeavy.calculateRent(1), 4900.00);
+        check("Late penalty uses the class rate", comfort.getLatePenaltyPerDay(), 975.00);
+        checkTrue("Only an EV car says it is electric",
+                new Car("Tata", "Nexon EV", 5, FuelType.EV).isElectric() && !standard.isElectric());
+        System.out.println("PASS  Vehicle classes (Standard, Comfort, Premium, Luxury)");
+    }
+
+    // RBAC: what USER and ADMIN may do, and that users only see their own rentals.
+    private static void rolesAndPermissions() {
+        checkTrue("User can rent", Role.USER.can(Permission.RENT_VEHICLE));
+        checkTrue("User cannot manage the fleet", !Role.USER.can(Permission.MANAGE_FLEET));
+        checkTrue("User cannot return vehicles", !Role.USER.can(Permission.RETURN_VEHICLE));
+        checkTrue("Admin has every permission", Role.ADMIN.can(Permission.MANAGE_FLEET)
+                && Role.ADMIN.can(Permission.VIEW_REPORTS) && Role.ADMIN.can(Permission.RENT_VEHICLE));
+        checkTrue("Unknown role text falls back to USER", Role.fromText("superuser") == Role.USER);
+        checkTrue("Missing role falls back to USER", Role.fromText(null) == Role.USER);
+        checkTrue("Role text ignores case", Role.fromText(" admin ") == Role.ADMIN);
+
+        boolean denied = false;
+        try {
+            Role.USER.check(Permission.VIEW_CUSTOMERS);
+        } catch (AccessDeniedException e) {
+            denied = true;
+        }
+        checkTrue("User asking for the customer list gets AccessDeniedException", denied);
+
+        Customer owner = new Customer("Owner", "9000000009");
+        Customer other = new Customer("Other", "9000000010");
+        Rental rental = new Rental(owner, new Bike("Honda", "Shine", 124), 2, false, false);
+        checkTrue("User sees their own rental", new Account(Role.USER, owner).canSee(rental));
+        checkTrue("User cannot see someone else's rental", !new Account(Role.USER, other).canSee(rental));
+        checkTrue("Admin sees every rental", new Account(Role.ADMIN, null).canSee(rental));
+
+        boolean ownId = false;
+        try {
+            ownId = new Account(Role.USER, owner).customerIdFor(other.getId()).equals(owner.getId());
+        } catch (InvalidInputException e) {
+            ownId = false;
+        }
+        checkTrue("A user always books as themselves", ownId);
+        System.out.println("PASS  Roles and permissions (RBAC)");
     }
 }

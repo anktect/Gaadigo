@@ -3,56 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GaadiGo - Vehicle Rentals</title>
+<title>GaadiGo - Rent cars, bikes and trucks</title>
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body data-role="USER">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="shell">
-  <header class="side">
-   <div class="side-inner">
-    <a class="brand" href="#yard">GaadiGo</a>
-    <p class="brand-sub">Vehicle rentals</p>
-    <nav aria-label="Main">
-      <ul class="nav">
-        <li><a href="#yard" data-nav="yard">Yard</a></li>
-        <li><a href="#rent" data-nav="rent">Rent</a></li>
-        <li><a href="#return" data-nav="return">Return</a></li>
-        <li><a href="#fleet" data-nav="fleet">Fleet</a></li>
-        <li><a href="#customers" data-nav="customers">Customers</a></li>
-        <li><a href="#rentals" data-nav="rentals">Rentals</a></li>
-        <li><a href="#price" data-nav="price">Price check</a></li>
-      </ul>
+<header class="topbar">
+  <div class="topbar-row">
+    <a class="brand" href="#" id="brand-link">
+      <span class="brand-mark" aria-hidden="true"><span>IND</span>GO</span>
+      <span class="brand-name">GaadiGo</span>
+    </a>
+    <span class="admin-pill" data-panel="admin">Admin</span>
+
+    <!-- User panel: search pill -->
+    <form class="searchpill" id="searchpill" role="search" data-panel="user">
+      <label class="pill-field pill-field--grow">
+        <span class="pill-label">Vehicle</span>
+        <input type="search" id="f-text" placeholder="Brand or model" autocomplete="off">
+      </label>
+      <label class="pill-field">
+        <span class="pill-label">Class</span>
+        <select id="f-segment-quick"><option value="">Any class</option></select>
+      </label>
+      <label class="pill-field">
+        <span class="pill-label">Max a day</span>
+        <input type="number" id="f-max-quick" inputmode="numeric" min="0" step="100" placeholder="Any price">
+      </label>
+      <button type="submit" class="pill-go" aria-label="Show results">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      </button>
+    </form>
+
+    <!-- Admin panel: navigation -->
+    <nav class="admin-nav" aria-label="Admin" data-panel="admin">
+      <a href="#overview" data-nav="overview">Overview</a>
+      <a href="#returns" data-nav="returns">Returns</a>
+      <a href="#fleet" data-nav="fleet">Fleet</a>
+      <a href="#rentals" data-nav="rentals">Rentals</a>
+      <a href="#customers" data-nav="customers">Customers</a>
+      <a href="#access" data-nav="access">Access</a>
     </nav>
-    <p class="side-foot">Runs on this computer only. Data resets when the server stops.</p>
-   </div>
-  </header>
 
-  <main id="main" tabindex="-1">
-    <p id="offline" class="offline" role="alert" hidden>
-      The GaadiGo server is not answering. Start it with run-web.sh, then reload this page.
-    </p>
+    <div class="topbar-end">
+      <a href="#trips" class="topbar-link" data-nav="trips" data-panel="user">Your trips</a>
+      <button type="button" class="mode-switch" id="mode-switch"></button>
+      <button type="button" class="avatar-btn" id="profile-btn" data-panel="user" aria-haspopup="dialog">
+        <span class="avatar" id="avatar" aria-hidden="true"></span>
+        <span class="avatar-name" id="avatar-name"></span>
+      </button>
+    </div>
+  </div>
 
-    <!-- ============ Yard ============ -->
-    <section class="view" data-view="yard" aria-labelledby="yard-title">
-      <header class="view-head">
-        <h1 id="yard-title">The yard</h1>
-        <p id="yard-line" class="lede"></p>
-      </header>
+  <div class="categories" data-panel="user">
+    <div class="category-list" role="group" aria-label="Show" id="category-list"></div>
+    <button type="button" class="filters-btn" id="filters-btn" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      Filters <span class="filters-count" id="filters-count" hidden></span>
+    </button>
+  </div>
+</header>
 
-      <div class="yard" id="yard-bays"></div>
-      <ul class="key" aria-label="Bay colours">
-        <li><span class="swatch swatch--ready"></span>In the yard, ready to rent</li>
-        <li><span class="swatch swatch--out"></span>Out on rent</li>
-        <li><span class="swatch swatch--fix"></span>In maintenance</li>
-      </ul>
+<main id="main" tabindex="-1">
+  <p id="offline" class="offline" role="alert" hidden>
+    The GaadiGo server is not answering. Start it with run-web.sh, then reload this page.
+  </p>
 
-      <div class="yard-figures">
-        <section aria-labelledby="takings-title">
-          <h2 id="takings-title">Takings</h2>
-          <dl class="figures" id="figures"></dl>
-        </section>
+  <!-- ===================== USER PANEL ===================== -->
+
+  <section class="view view--browse" data-view="browse" data-panel="user" aria-labelledby="browse-title" hidden>
+    <div class="results-bar">
+      <h1 id="browse-title" class="results-title"></h1>
+      <div class="results-tools">
+        <label class="switch">
+          <input type="checkbox" id="f-ready">
+          <span class="switch-track" aria-hidden="true"></span>
+          Ready to rent now
+        </label>
+        <label class="sort">Sort by
+          <select id="f-sort">
+            <option value="recommended">Recommended</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="popular">Most rented</option>
+            <option value="name">Name, A to Z</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="grid-empty" hidden>
+      <h2>No vehicles match</h2>
+      <p>Try a higher price limit, another class or fewer filters.</p>
+      <button type="button" class="btn btn--outline" id="clear-filters">Clear all filters</button>
+    </div>
+  </section>
+
+  <section class="view view--narrow" data-view="trips" data-panel="user" aria-labelledby="trips-title" hidden>
+    <h1 id="trips-title">Your trips</h1>
+    <div id="trips-body"></div>
+  </section>
+
+  <!-- ===================== ADMIN PANEL ===================== -->
+
+  <section class="view view--admin" data-view="overview" data-panel="admin" aria-labelledby="overview-title" hidden>
+    <header class="view-head">
+      <h1 id="overview-title">Overview</h1>
+      <p class="lede" id="overview-line"></p>
+    </header>
+    <dl class="kpis" id="kpis"></dl>
+    <div class="overview-cols">
+      <section aria-labelledby="out-title">
+        <h2 id="out-title">Out on rent now</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Plate</th><th scope="col">Vehicle</th><th scope="col">Customer</th>
+              <th scope="col" class="num">Booked</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+            <tbody id="out-body"></tbody>
+          </table>
+        </div>
+      </section>
+      <div class="overview-side">
         <section aria-labelledby="bytype-title">
           <h2 id="bytype-title">Revenue by vehicle type</h2>
           <div id="type-bars" class="bars"></div>
@@ -62,253 +134,251 @@
           <ul id="tier-list" class="tiers"></ul>
         </section>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ============ Rent ============ -->
-    <section class="view" data-view="rent" aria-labelledby="rent-title" hidden>
-      <header class="view-head">
-        <h1 id="rent-title">Rent a vehicle</h1>
-        <p class="lede">The bill on the right updates as you fill the form. It assumes the vehicle comes back on time.</p>
-      </header>
-      <div class="split">
-        <form id="rent-form" class="panel form" novalidate>
-          <label>Customer
-            <select name="customerId" data-customers required></select>
-          </label>
-          <label>Vehicle
-            <select name="vehicleId" id="rent-vehicle" required></select>
-          </label>
-          <label>Days to book
-            <input name="days" type="number" inputmode="numeric" min="1" step="1" value="3" required>
-          </label>
-          <label class="check" data-for="CAR">
-            <input name="insurance" type="checkbox" value="true">
-            <span>Add insurance <span class="hint" data-price="carInsurance"></span></span>
-          </label>
-          <label class="check" data-for="BIKE">
-            <input name="helmet" type="checkbox" value="true">
-            <span>Add a helmet <span class="hint" data-price="helmet"></span></span>
-          </label>
-          <p class="note" data-for="TRUCK" id="truck-note"></p>
-          <label data-for="TRUCK">Expected km (for the estimate only)
-            <input name="km" type="number" inputmode="numeric" min="0" step="1" value="0">
-          </label>
-          <button type="submit" class="btn">Rent vehicle</button>
-          <p class="form-msg" aria-live="polite"></p>
-        </form>
-        <section class="panel bill-panel" aria-labelledby="rent-bill-title">
-          <h2 id="rent-bill-title">Estimated bill</h2>
-          <div id="rent-bill" class="bill"></div>
-        </section>
-      </div>
-    </section>
-
-    <!-- ============ Return ============ -->
-    <section class="view" data-view="return" aria-labelledby="return-title" hidden>
-      <header class="view-head">
-        <h1 id="return-title">Return a vehicle</h1>
-        <p class="lede">Check the bill, then return the vehicle to close the rental and save its invoice.</p>
-      </header>
-      <p id="return-empty" class="empty" hidden>
-        Nothing is out on rent. <a href="#rent">Rent a vehicle</a> first.
-      </p>
-      <div class="split" id="return-split">
-        <form id="return-form" class="panel form" novalidate>
-          <label>Vehicle out on rent
-            <select name="vehicleId" id="return-vehicle" required></select>
-          </label>
-          <p class="note" id="return-info"></p>
-          <label>Days actually used
-            <input name="daysUsed" type="number" inputmode="numeric" min="1" step="1" required>
-          </label>
-          <label data-for="TRUCK">Km driven
-            <input name="km" type="number" inputmode="numeric" min="0" step="1" value="0">
-          </label>
-          <button type="submit" class="btn">Return and bill</button>
-          <p class="form-msg" aria-live="polite"></p>
-        </form>
-        <section class="panel bill-panel" aria-labelledby="return-bill-title">
-          <h2 id="return-bill-title">Bill</h2>
-          <div id="return-bill" class="bill"></div>
-        </section>
-      </div>
-    </section>
-
-    <!-- ============ Fleet ============ -->
-    <section class="view" data-view="fleet" aria-labelledby="fleet-title" hidden>
-      <header class="view-head">
-        <h1 id="fleet-title">Fleet</h1>
-        <p class="lede">Every vehicle the agency owns. Send a vehicle to maintenance to stop it being rented.</p>
-      </header>
-      <fieldset class="filter" id="fleet-filter">
-        <legend class="sr-only">Show</legend>
-        <label><input type="radio" name="fleet-type" value="ALL" checked><span>All</span></label>
-        <label><input type="radio" name="fleet-type" value="CAR"><span>Cars</span></label>
-        <label><input type="radio" name="fleet-type" value="BIKE"><span>Bikes</span></label>
-        <label><input type="radio" name="fleet-type" value="TRUCK"><span>Trucks</span></label>
-      </fieldset>
-      <div class="table-wrap">
-        <table class="table">
-          <thead>
-            <tr><th scope="col">Plate</th><th scope="col">Vehicle</th><th scope="col">Details</th>
-              <th scope="col" class="num">Rate per day</th><th scope="col" class="num">Times rented</th>
-              <th scope="col">Status</th><th scope="col"><span class="sr-only">Action</span></th></tr>
-          </thead>
-          <tbody id="fleet-body"></tbody>
-        </table>
-      </div>
-      <p class="form-msg" id="fleet-msg" aria-live="polite"></p>
-
-      <form id="vehicle-form" class="panel form form--wide" novalidate>
-        <h2>Add a vehicle</h2>
-        <div class="row">
-          <label>Type
-            <select name="type" id="new-type">
-              <option value="CAR">Car</option>
-              <option value="BIKE">Bike</option>
-              <option value="TRUCK">Truck</option>
-            </select>
-          </label>
-          <label>Brand <input name="brand" autocomplete="off" required></label>
-          <label>Model <input name="model" autocomplete="off" required></label>
-        </div>
-        <div class="row">
-          <label data-new="CAR">Seats
-            <input name="seats" type="number" inputmode="numeric" min="2" max="7" value="5">
-          </label>
-          <label data-new="CAR">Fuel
-            <select name="fuel">
-              <option value="PETROL">Petrol</option>
-              <option value="DIESEL">Diesel</option>
-              <option value="EV">Electric (EV)</option>
-            </select>
-          </label>
-          <label data-new="BIKE">Engine (cc)
-            <input name="engineCc" type="number" inputmode="numeric" min="1" value="125">
-          </label>
-          <label data-new="TRUCK">Capacity (tonnes)
-            <input name="tonnes" type="number" inputmode="decimal" min="0.1" step="0.05" value="1.5">
-          </label>
-        </div>
-        <button type="submit" class="btn">Add vehicle</button>
+  <section class="view view--admin" data-view="returns" data-panel="admin" aria-labelledby="returns-title" hidden>
+    <header class="view-head">
+      <h1 id="returns-title">Returns</h1>
+      <p class="lede">Check the bill, then return the vehicle to close the rental and save its invoice.</p>
+    </header>
+    <p id="return-empty" class="note-box" hidden>Nothing is out on rent right now.</p>
+    <div class="split" id="return-split">
+      <form id="return-form" class="panel form" novalidate>
+        <label>Vehicle out on rent
+          <select name="vehicleId" id="return-vehicle"></select>
+        </label>
+        <p class="note" id="return-info"></p>
+        <label>Days actually used
+          <input name="daysUsed" type="number" inputmode="numeric" min="1" step="1">
+        </label>
+        <label data-for="TRUCK">Km driven
+          <input name="km" type="number" inputmode="numeric" min="0" step="1" value="0">
+        </label>
+        <button type="submit" class="btn">Return and bill</button>
         <p class="form-msg" aria-live="polite"></p>
       </form>
-    </section>
-
-    <!-- ============ Customers ============ -->
-    <section class="view" data-view="customers" aria-labelledby="customers-title" hidden>
-      <header class="view-head">
-        <h1 id="customers-title">Customers</h1>
-        <p class="lede" id="tier-rule"></p>
-      </header>
-      <div class="split split--wide-left">
-        <div>
-          <div class="table-wrap">
-            <table class="table">
-              <thead>
-                <tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Phone</th>
-                  <th scope="col">Tier</th><th scope="col" class="num">Rentals</th>
-                  <th scope="col"><span class="sr-only">Action</span></th></tr>
-              </thead>
-              <tbody id="customer-body"></tbody>
-            </table>
-          </div>
-          <section class="panel profile" id="profile" aria-live="polite" hidden></section>
-        </div>
-        <form id="customer-form" class="panel form" novalidate>
-          <h2>Register a customer</h2>
-          <label>Full name <input name="name" autocomplete="name" required></label>
-          <label>Phone (10 digits)
-            <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" required>
-          </label>
-          <button type="submit" class="btn">Register customer</button>
-          <p class="form-msg" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-
-    <!-- ============ Rentals ============ -->
-    <section class="view" data-view="rentals" aria-labelledby="rentals-title" hidden>
-      <header class="view-head">
-        <h1 id="rentals-title">Rentals</h1>
-        <p class="lede">All rentals in this session. Returned rentals have an invoice.</p>
-      </header>
-      <fieldset class="filter" id="rental-filter">
-        <legend class="sr-only">Show</legend>
-        <label><input type="radio" name="rental-state" value="ALL" checked><span>All</span></label>
-        <label><input type="radio" name="rental-state" value="ACTIVE"><span>Out on rent</span></label>
-        <label><input type="radio" name="rental-state" value="RETURNED"><span>Returned</span></label>
-      </fieldset>
-      <div class="table-wrap">
-        <table class="table">
-          <thead>
-            <tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Plate</th>
-              <th scope="col">Vehicle</th><th scope="col" class="num">Days</th>
-              <th scope="col" class="num">Total</th><th scope="col"><span class="sr-only">Action</span></th></tr>
-          </thead>
-          <tbody id="rental-body"></tbody>
-        </table>
-      </div>
-      <p id="rental-empty" class="empty" hidden>No rentals yet. <a href="#rent">Rent a vehicle</a> to start.</p>
-    </section>
-
-    <!-- ============ Price check ============ -->
-    <section class="view" data-view="price" aria-labelledby="price-title" hidden>
-      <header class="view-head">
-        <h1 id="price-title">Price check</h1>
-        <p class="lede">Work out a bill without renting anything. Set days used above days booked to see the late penalty.</p>
-      </header>
-      <div class="split">
-        <form id="price-form" class="panel form" novalidate>
-          <label>Customer
-            <select name="customerId" data-customers></select>
-          </label>
-          <label>Vehicle
-            <select name="vehicleId" id="price-vehicle"></select>
-          </label>
-          <div class="row row--tight">
-            <label>Days booked
-              <input name="daysBooked" type="number" inputmode="numeric" min="1" step="1" value="3">
-            </label>
-            <label>Days used
-              <input name="daysUsed" type="number" inputmode="numeric" min="1" step="1" value="3">
-            </label>
-          </div>
-          <label data-for="TRUCK">Km driven
-            <input name="km" type="number" inputmode="numeric" min="0" step="1" value="0">
-          </label>
-          <label class="check" data-for="CAR">
-            <input name="insurance" type="checkbox" value="true">
-            <span>Add insurance <span class="hint" data-price="carInsurance"></span></span>
-          </label>
-          <label class="check" data-for="BIKE">
-            <input name="helmet" type="checkbox" value="true">
-            <span>Add a helmet <span class="hint" data-price="helmet"></span></span>
-          </label>
-        </form>
-        <section class="panel bill-panel" aria-labelledby="price-bill-title">
-          <h2 id="price-bill-title">Bill</h2>
-          <div id="price-bill" class="bill"></div>
-        </section>
-      </div>
-      <section class="rules" aria-labelledby="rules-title">
-        <h2 id="rules-title">How the price is worked out</h2>
-        <ul id="rules-list"></ul>
+      <section class="panel" aria-labelledby="return-bill-title">
+        <h2 id="return-bill-title">Bill</h2>
+        <div id="return-bill" class="bill"></div>
       </section>
-    </section>
-  </main>
-</div>
+    </div>
+  </section>
 
-<dialog id="invoice-dialog" aria-labelledby="invoice-title">
+  <section class="view view--admin" data-view="fleet" data-panel="admin" aria-labelledby="fleet-title" hidden>
+    <header class="view-head">
+      <h1 id="fleet-title">Fleet</h1>
+      <p class="lede" id="fleet-line"></p>
+    </header>
+    <div class="toolbar">
+      <label>Search <input type="search" id="fleet-text" placeholder="Plate, brand or model" autocomplete="off"></label>
+      <label>Type
+        <select id="fleet-type"><option value="">All types</option><option value="CAR">Cars</option><option value="BIKE">Bikes</option><option value="TRUCK">Trucks</option></select>
+      </label>
+      <label>Class <select id="fleet-segment"><option value="">All classes</option></select></label>
+      <label>Status
+        <select id="fleet-status"><option value="">Any status</option><option value="Available">Available</option><option value="Rented">Out on rent</option><option value="Maintenance">Maintenance</option></select>
+      </label>
+    </div>
+    <p class="form-msg" id="fleet-msg" aria-live="polite"></p>
+    <div class="table-wrap table-wrap--tall">
+      <table class="table">
+        <thead>
+          <tr><th scope="col">Plate</th><th scope="col">Vehicle</th><th scope="col">Class</th><th scope="col">Details</th>
+            <th scope="col" class="num">Price a day</th><th scope="col" class="num">Rented</th>
+            <th scope="col">Status</th><th scope="col"><span class="sr-only">Action</span></th></tr>
+        </thead>
+        <tbody id="fleet-body"></tbody>
+      </table>
+    </div>
+
+    <form id="vehicle-form" class="panel form form--wide" novalidate>
+      <h2>Add a vehicle</h2>
+      <div class="row">
+        <label>Type
+          <select name="type" id="new-type"><option value="CAR">Car</option><option value="BIKE">Bike</option><option value="TRUCK">Truck</option></select>
+        </label>
+        <label>Brand <input name="brand" autocomplete="off"></label>
+        <label>Model <input name="model" autocomplete="off"></label>
+        <label>Class <select name="segment" id="new-segment"></select></label>
+      </div>
+      <div class="row">
+        <label data-new="CAR">Seats <input name="seats" type="number" inputmode="numeric" min="2" max="7" value="5"></label>
+        <label data-new="CAR">Fuel
+          <select name="fuel"><option value="PETROL">Petrol</option><option value="DIESEL">Diesel</option><option value="EV">Electric (EV)</option></select>
+        </label>
+        <label data-new="BIKE">Engine (cc) <input name="engineCc" type="number" inputmode="numeric" min="1" value="125"></label>
+        <label data-new="TRUCK">Capacity (tonnes) <input name="tonnes" type="number" inputmode="decimal" min="0.1" step="0.05" value="1.5"></label>
+      </div>
+      <button type="submit" class="btn">Add vehicle</button>
+      <p class="form-msg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="view view--admin" data-view="rentals" data-panel="admin" aria-labelledby="rentals-title" hidden>
+    <header class="view-head">
+      <h1 id="rentals-title">Rentals</h1>
+      <p class="lede">Every rental in this session, newest first. Returned rentals have an invoice.</p>
+    </header>
+    <div class="toolbar">
+      <label>Show
+        <select id="rental-state"><option value="ALL">All rentals</option><option value="ACTIVE">Out on rent</option><option value="RETURNED">Returned</option></select>
+      </label>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Plate</th><th scope="col">Vehicle</th>
+            <th scope="col" class="num">Days</th><th scope="col" class="num">Total</th><th scope="col"><span class="sr-only">Action</span></th></tr>
+        </thead>
+        <tbody id="rental-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="view view--admin" data-view="customers" data-panel="admin" aria-labelledby="customers-title" hidden>
+    <header class="view-head">
+      <h1 id="customers-title">Customers</h1>
+      <p class="lede" id="tier-rule"></p>
+    </header>
+    <div class="split split--wide-left">
+      <div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Phone</th><th scope="col">Tier</th>
+                <th scope="col" class="num">Rentals</th><th scope="col"><span class="sr-only">Action</span></th></tr>
+            </thead>
+            <tbody id="customer-body"></tbody>
+          </table>
+        </div>
+        <section class="panel profile" id="customer-profile" hidden></section>
+      </div>
+      <form id="customer-form" class="panel form" novalidate>
+        <h2>Register a customer</h2>
+        <label>Full name <input name="name" autocomplete="off"></label>
+        <label>Phone (10 digits) <input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="off"></label>
+        <button type="submit" class="btn">Register customer</button>
+        <p class="form-msg" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="view view--admin" data-view="access" data-panel="admin" aria-labelledby="access-title" hidden>
+    <header class="view-head">
+      <h1 id="access-title">Access</h1>
+      <p class="lede">What each role may do. This table comes from the Role and Permission enums in the Java code.
+        The server checks the role on every request; this page only hides what the role cannot use.</p>
+    </header>
+    <div class="table-wrap access-wrap">
+      <table class="table access-table" id="access-table"></table>
+    </div>
+    <p class="note">Proof of concept: there is no login, so anyone can switch modes from the top bar.</p>
+  </section>
+</main>
+
+<!-- Vehicle details and booking -->
+<dialog id="vehicle-dialog" class="sheet" aria-labelledby="vd-title">
+  <button type="button" class="sheet-close" data-close aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <div class="vd">
+    <div class="vd-main">
+      <div class="media media--large" id="vd-media"></div>
+      <h2 id="vd-title"></h2>
+      <p class="vd-sub" id="vd-sub"></p>
+      <h3>Good to know</h3>
+      <ul class="vd-rules" id="vd-rules"></ul>
+    </div>
+    <aside class="reserve" aria-labelledby="vd-price">
+      <p class="reserve-price" id="vd-price"></p>
+      <form id="reserve-form" novalidate>
+        <div class="reserve-days">
+          <span id="days-label">Days</span>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="One day fewer">&minus;</button>
+            <input name="days" type="number" inputmode="numeric" min="1" max="60" value="3" aria-labelledby="days-label">
+            <button type="button" data-step="1" aria-label="One day more">+</button>
+          </div>
+        </div>
+        <label class="check" data-for="CAR"><input type="checkbox" name="insurance" value="true"> <span>Add insurance <span class="hint" data-price="carInsurance"></span></span></label>
+        <label class="check" data-for="BIKE"><input type="checkbox" name="helmet" value="true"> <span>Add a helmet <span class="hint" data-price="helmet"></span></span></label>
+        <button type="submit" class="btn btn--accent btn--block" id="reserve-btn">Reserve</button>
+        <p class="reserve-note" id="reserve-note">Nothing is charged now. The final bill is worked out when you return the vehicle.</p>
+        <p class="form-msg" id="reserve-msg" aria-live="polite"></p>
+      </form>
+      <div class="bill" id="vd-bill"></div>
+    </aside>
+  </div>
+</dialog>
+
+<!-- Filters -->
+<dialog id="filters-dialog" class="sheet sheet--filters" aria-labelledby="filters-title">
+  <header class="sheet-head">
+    <button type="button" class="sheet-close sheet-close--left" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <h2 id="filters-title">Filters</h2>
+  </header>
+  <div class="sheet-body">
+    <section aria-labelledby="price-title">
+      <h3 id="price-title">Price range</h3>
+      <p class="note">Price for one day, before insurance and GST.</p>
+      <div class="histogram" id="histogram" aria-hidden="true"></div>
+      <div class="range-inputs">
+        <label>Minimum <span class="money-input"><span>Rs.</span><input type="number" id="f-min" inputmode="numeric" min="0" step="100"></span></label>
+        <label>Maximum <span class="money-input"><span>Rs.</span><input type="number" id="f-max" inputmode="numeric" min="0" step="100"></span></label>
+      </div>
+    </section>
+    <section aria-labelledby="class-title">
+      <h3 id="class-title">Class</h3>
+      <div class="class-options" id="class-options"></div>
+    </section>
+  </div>
+  <footer class="sheet-foot">
+    <button type="button" class="link-btn" id="filters-clear">Clear all</button>
+    <button type="button" class="btn" id="filters-apply"></button>
+  </footer>
+</dialog>
+
+<!-- Profile (user mode) -->
+<dialog id="profile-dialog" class="sheet sheet--small" aria-labelledby="profile-title">
+  <button type="button" class="sheet-close" data-close aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <h2 id="profile-title">Your profile</h2>
+  <div id="profile-current"></div>
+  <form id="switch-form" class="form form--inline" novalidate>
+    <label>Use another customer ID
+      <input name="customerId" placeholder="For example CUST-503" autocomplete="off">
+    </label>
+    <button type="submit" class="btn btn--outline">Switch</button>
+    <p class="note">Demo IDs run from CUST-501 to CUST-510.</p>
+    <p class="form-msg" aria-live="polite"></p>
+  </form>
+  <hr>
+  <form id="signup-form" class="form" novalidate>
+    <h3>New to GaadiGo?</h3>
+    <label>Full name <input name="name" autocomplete="name"></label>
+    <label>Phone (10 digits) <input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel"></label>
+    <button type="submit" class="btn">Sign up</button>
+    <p class="form-msg" aria-live="polite"></p>
+  </form>
+</dialog>
+
+<!-- Invoice -->
+<dialog id="invoice-dialog" class="sheet sheet--small" aria-labelledby="invoice-title">
   <h2 id="invoice-title">Invoice</h2>
   <p id="upgrade" class="upgrade" hidden></p>
   <pre id="invoice-text"></pre>
   <p class="note" id="invoice-saved"></p>
   <div class="dialog-actions">
-    <button type="button" class="btn btn--quiet" id="invoice-print">Print</button>
-    <button type="button" class="btn" id="invoice-close">Close</button>
+    <button type="button" class="btn btn--outline" id="invoice-print">Print</button>
+    <button type="button" class="btn" data-close>Close</button>
   </div>
 </dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="/app.js"></script>
 </body>

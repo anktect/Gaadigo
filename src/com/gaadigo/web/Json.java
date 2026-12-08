@@ -1,5 +1,7 @@
 package com.gaadigo.web;
 
+import com.gaadigo.access.Permission;
+import com.gaadigo.access.Role;
 import com.gaadigo.model.Customer;
 import com.gaadigo.model.MembershipTier;
 import com.gaadigo.model.Rental;
@@ -10,8 +12,9 @@ import java.util.Locale;
 
 /**
  * WHAT: Turns our objects into JSON text for the web page (no external JSON library).
- * OOP: Utility class with only static methods. vehicle(...) calls getDetails() and
- *      getType() on a Vehicle reference - runtime polymorphism, no instanceof.
+ * OOP: Utility class with only static methods. vehicle(...) calls getDetails(), getType(),
+ *      calculateRent(1), isElectric() and getLocation() on a Vehicle reference - runtime
+ *      polymorphism: each subclass answers in its own way, and no instanceof is needed.
  */
 public class Json {
 
@@ -63,7 +66,13 @@ public class Json {
                 + ",\"model\":" + text(v.getModel())
                 + ",\"name\":" + text(v.getName())
                 + ",\"details\":" + text(v.getDetails())
+                + ",\"segment\":" + text(v.getSegment().name())
+                + ",\"segmentLabel\":" + text(v.getSegment().getLabel())
+                + ",\"electric\":" + v.isElectric()
+                + ",\"location\":" + text(v.getLocation())
                 + ",\"baseRate\":" + money(v.getBaseDailyRate())
+                + ",\"pricePerDay\":" + money(v.calculateRent(1))
+                + ",\"latePenaltyPerDay\":" + money(v.getLatePenaltyPerDay())
                 + ",\"status\":" + text(v.getStatus())
                 + ",\"readyToRent\":" + v.isReadyToRent()
                 + ",\"timesRented\":" + v.getTimesRented()
@@ -116,6 +125,45 @@ public class Json {
                 + ",\"gst\":" + money(r.getGstAmount())
                 + ",\"total\":" + money(r.getTotalAmount())
                 + "}";
+    }
+
+    /**
+     * The RBAC table: every permission, and which permissions each role has.
+     * The web page uses this to decide which pages to show, so the Java enums stay in charge.
+     */
+    public static String access() {
+        Permission[] permissions = Permission.values();
+        StringBuilder out = new StringBuilder("{\"permissions\":[");
+        for (int i = 0; i < permissions.length; i++) {
+            if (i > 0) {
+                out.append(',');
+            }
+            out.append("{\"name\":").append(text(permissions[i].name()))
+                    .append(",\"description\":").append(text(permissions[i].getDescription()))
+                    .append('}');
+        }
+        out.append("],\"roles\":[");
+        Role[] roles = Role.values();
+        for (int r = 0; r < roles.length; r++) {
+            if (r > 0) {
+                out.append(',');
+            }
+            out.append("{\"name\":").append(text(roles[r].name()))
+                    .append(",\"label\":").append(text(roles[r].getLabel()))
+                    .append(",\"permissions\":[");
+            boolean first = true;
+            for (int i = 0; i < permissions.length; i++) {
+                if (roles[r].can(permissions[i])) {
+                    if (!first) {
+                        out.append(',');
+                    }
+                    out.append(text(permissions[i].name()));
+                    first = false;
+                }
+            }
+            out.append("]}");
+        }
+        return out.append("]}").toString();
     }
 
     public static String vehicleList(List<Vehicle> list) {

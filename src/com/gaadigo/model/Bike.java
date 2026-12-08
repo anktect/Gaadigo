@@ -1,7 +1,7 @@
 package com.gaadigo.model;
 
 /**
- * WHAT: A bike. Rs.400/day, 15% off the base rent for rentals of 7 days or more.
+ * WHAT: A bike. Rs.400/day for Standard class (more for Comfort/Premium/Luxury), 15% off the base rent for rentals of 7 days or more.
  *       A helmet (Rs.50/day) can be added; it is billed in Rental and is not discounted.
  * OOP: INHERITANCE (extends Vehicle). Bike implements NO interface: it has no insurance
  *      and no GPS, so it does not promise those methods.
@@ -19,9 +19,14 @@ public class Bike extends Vehicle {
 
     private final int engineCc;
 
-    // OOP: super(...) constructor chaining + validation.
+    // A Standard-class bike. OOP: this(...) calls the constructor below (overloading).
     public Bike(String brand, String model, int engineCc) {
-        super(generateId(), brand, model, BASE_RATE_PER_DAY);
+        this(brand, model, engineCc, Segment.STANDARD);
+    }
+
+    // OOP: super(...) constructor chaining + validation.
+    public Bike(String brand, String model, int engineCc, Segment segment) {
+        super(generateId(), brand, model, BASE_RATE_PER_DAY, segment);
         if (engineCc <= 0) {
             throw new IllegalArgumentException("Engine cc must be greater than 0");
         }
@@ -36,7 +41,7 @@ public class Bike extends Vehicle {
     }
 
     /**
-     * Bike rent = Rs.400 x days, minus 15% if days is 7 or more.
+     * Bike rent = daily rate (Rs.400 for Standard) x days, minus 15% if days is 7 or more.
      * OOP: OVERRIDING Vehicle.calculateRent (runtime polymorphism).
      */
     @Override
@@ -44,7 +49,7 @@ public class Bike extends Vehicle {
         if (days <= 0) {
             throw new IllegalArgumentException("Days must be greater than 0");
         }
-        double rent = BASE_RATE_PER_DAY * days;
+        double rent = getBaseDailyRate() * days;
         if (days >= LONG_RENTAL_DAYS) {
             rent = rent - (rent * LONG_RENTAL_DISCOUNT_RATE);
         }
