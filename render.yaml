@@ -1,0 +1,7 @@
+# Render Blueprint: New > Blueprint in the Render dashboard reads this file.
+services:
+  - type: web
+    name: gaadigo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/config
