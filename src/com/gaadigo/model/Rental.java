@@ -65,14 +65,25 @@ public class Rental {
     }
 
     /**
-     * Finishes the rental and calculates every part of the bill.
-     * OOP: vehicle.calculateRentForTrip() is a polymorphic call - Java runs the
-     *      Car, Bike or Truck version depending on the real object.
+     * Finishes the rental: calculates the bill, then gives it the next invoice number.
      */
     public void closeRental(int daysUsed, int kmDriven) {
         if (returned) {
             throw new IllegalStateException("This rental is already closed");
         }
+        calculateBill(daysUsed, kmDriven);
+        invoiceNumber = nextInvoiceNumber;
+        nextInvoiceNumber++;
+        returned = true;
+    }
+
+    /**
+     * Calculates every part of the bill for the given days and km, WITHOUT closing the rental.
+     * closeRental() uses it, and so does the price calculator (a "what will it cost?" preview).
+     * OOP: vehicle.calculateRentForTrip() is a polymorphic call - Java runs the
+     *      Car, Bike or Truck version depending on the real object.
+     */
+    public void calculateBill(int daysUsed, int kmDriven) {
         if (daysUsed <= 0) {
             throw new IllegalArgumentException("Days used must be greater than 0");
         }
@@ -109,10 +120,6 @@ public class Rental {
         amountAfterDiscount = subtotal - discountAmount;
         gstAmount = roundToPaise(amountAfterDiscount * GST_RATE);
         totalAmount = roundToPaise(amountAfterDiscount + gstAmount);
-
-        invoiceNumber = nextInvoiceNumber;
-        nextInvoiceNumber++;
-        returned = true;
     }
 
     /**

@@ -56,6 +56,12 @@ public class Bike extends Vehicle {
         return TYPE;
     }
 
+    // OOP: overrides the abstract getDetails() from Vehicle.
+    @Override
+    public String getDetails() {
+        return engineCc + " cc";
+    }
+
     public int getEngineCc() {
         return engineCc;
     }

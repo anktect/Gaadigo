@@ -17,6 +17,7 @@ public abstract class Vehicle {
     private final String model;
     private final double baseDailyRate;
     private boolean available;
+    private boolean inMaintenance;
     private int timesRented;
 
     /**
@@ -52,6 +53,12 @@ public abstract class Vehicle {
      * OOP: Abstract method, overridden in each subclass.
      */
     public abstract String getType();
+
+    /**
+     * Short type-specific details, e.g. "7 seats, DIESEL" or "349 cc" (shown in the web UI).
+     * OOP: Abstract method - each subclass describes itself, so no instanceof is needed.
+     */
+    public abstract String getDetails();
 
     /**
      * Rent for a finished trip. Most vehicles ignore the km driven, so the default
@@ -96,6 +103,31 @@ public abstract class Vehicle {
         this.available = available;
     }
 
+    public boolean isInMaintenance() {
+        return inMaintenance;
+    }
+
+    // Setter needed: the agency sends a vehicle to maintenance and back.
+    public void setInMaintenance(boolean inMaintenance) {
+        this.inMaintenance = inMaintenance;
+    }
+
+    // true only if the vehicle is not rented AND not in maintenance.
+    public boolean isReadyToRent() {
+        return available && !inMaintenance;
+    }
+
+    // "Available", "Rented" or "Maintenance".
+    public String getStatus() {
+        if (!available) {
+            return "Rented";
+        } else if (inMaintenance) {
+            return "Maintenance";
+        } else {
+            return "Available";
+        }
+    }
+
     public int getTimesRented() {
         return timesRented;
     }
@@ -111,13 +143,7 @@ public abstract class Vehicle {
      */
     @Override
     public String toString() {
-        String status;
-        if (available) {
-            status = "Available";
-        } else {
-            status = "Rented";
-        }
-        return String.format("%-9s | %-28s | Rs.%7.2f/day | %-9s",
-                id, getName(), baseDailyRate, status);
+        return String.format("%-9s | %-28s | Rs.%7.2f/day | %-11s",
+                id, getName(), baseDailyRate, getStatus());
     }
 }

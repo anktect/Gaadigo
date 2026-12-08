@@ -44,6 +44,7 @@ public class SelfCheck {
         overloadingAndPolymorphism();
         silverDiscountAndTierUpgrade();
         exceptionsAndValidation();
+        maintenanceAndPreview();
 
         System.out.println();
         System.out.println("ALL CHECKS PASSED (" + checksPassed + " checks)");
@@ -211,5 +212,53 @@ public class SelfCheck {
         }
         checkTrue("Phone with 5 digits is rejected", rejected);
         System.out.println("PASS  Custom exception and constructor validation");
+    }
+
+    // Web app features: maintenance blocks renting, and the price preview changes nothing.
+    private static void maintenanceAndPreview() {
+        RentalAgency agency = new RentalAgency("Test agency");
+        Car car = new Car("Maruti", "Swift", 5, FuelType.PETROL);
+        Bike bike = new Bike("Honda", "Activa", 110);
+        agency.addVehicle(car);
+        agency.addVehicle(bike);
+        Customer customer = agency.registerCustomer("Test Preview", "9000000008");
+
+        try {
+            // Preview of example A: same numbers, but nothing is rented and no invoice number is used.
+            Rental preview = agency.previewBill(customer.getId(), car.getId(), 3, 3, 0, true, false);
+            check("Preview of example A total", preview.getTotalAmount(), 6195.00);
+            checkTrue("Preview is not stored", agency.getAllRentals().isEmpty());
+            checkTrue("Preview leaves the car available", car.isReadyToRent());
+            checkTrue("Preview uses no invoice number", !preview.isReturned());
+
+            agency.setMaintenance(car.getId(), true);
+            checkTrue("Car in maintenance is not ready to rent", !car.isReadyToRent());
+            checkTrue("Car in maintenance is left out of the available list",
+                    agency.getAvailableVehicles().size() == 1);
+        } catch (InvalidInputException e) {
+            checkTrue("Unexpected error: " + e.getMessage(), false);
+        }
+
+        boolean thrown = false;
+        try {
+            agency.rentVehicle(customer.getId(), car.getId(), 2, false, false);
+        } catch (VehicleNotAvailableException e) {
+            thrown = true;
+        } catch (InvalidInputException e) {
+            thrown = false;
+        }
+        checkTrue("Renting a car in maintenance throws VehicleNotAvailableException", thrown);
+
+        boolean rejected = false;
+        try {
+            agency.rentVehicle(customer.getId(), bike.getId(), 2, false, false);
+            agency.setMaintenance(bike.getId(), true);
+        } catch (InvalidInputException e) {
+            rejected = true;
+        } catch (VehicleNotAvailableException e) {
+            rejected = false;
+        }
+        checkTrue("A rented bike cannot go to maintenance", rejected);
+        System.out.println("PASS  Maintenance mode and price preview");
     }
 }

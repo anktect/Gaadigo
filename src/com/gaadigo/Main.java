@@ -5,11 +5,11 @@ import com.gaadigo.exceptions.VehicleNotAvailableException;
 import com.gaadigo.model.Bike;
 import com.gaadigo.model.Car;
 import com.gaadigo.model.Customer;
-import com.gaadigo.model.FuelType;
 import com.gaadigo.model.MembershipTier;
 import com.gaadigo.model.Rental;
 import com.gaadigo.model.Truck;
 import com.gaadigo.model.Vehicle;
+import com.gaadigo.service.DemoData;
 import com.gaadigo.service.RentalAgency;
 import com.gaadigo.util.InvoicePrinter;
 
@@ -36,7 +36,7 @@ public class Main {
             echoInput = true;
         }
         RentalAgency agency = new RentalAgency("GaadiGo");
-        loadDemoData(agency);
+        DemoData.load(agency);
         System.out.println("Welcome to GaadiGo - Vehicle Rental System");
 
         try {
@@ -94,19 +94,6 @@ public class Main {
             SCANNER.close();
             System.out.println("Scanner closed. Program ended.");
         }
-    }
-
-    // Preloads 6 vehicles and 2 customers so the demo works immediately.
-    private static void loadDemoData(RentalAgency agency) {
-        agency.addVehicle(new Car("Mahindra", "XUV700", 7, FuelType.DIESEL));
-        agency.addVehicle(new Car("Tata", "Nexon EV", 5, FuelType.EV));
-        agency.addVehicle(new Bike("Honda", "Activa 6G", 110));
-        agency.addVehicle(new Bike("Royal Enfield", "Classic 350", 349));
-        agency.addVehicle(new Truck("Tata", "Ace Gold", 0.75));
-        agency.addVehicle(new Truck("Ashok Leyland", "Ecomet 1615", 12.0));
-
-        agency.addCustomer(new Customer("Rahul Sharma", "9876543210"));
-        agency.addCustomer(new Customer("Priya Nair", "9123456780", 2));
     }
 
     private static void printMenu() {

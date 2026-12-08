@@ -87,6 +87,17 @@ public class Customer {
         return tier != oldTier;
     }
 
+    // How many more completed rentals are needed for the next tier (0 if already GOLD).
+    public int getRentalsToNextTier() {
+        if (tier == MembershipTier.GOLD) {
+            return 0;
+        } else if (tier == MembershipTier.SILVER) {
+            return GOLD_MIN_RENTALS - completedRentals;
+        } else {
+            return SILVER_MIN_RENTALS - completedRentals;
+        }
+    }
+
     public String getId() {
         return id;
     }

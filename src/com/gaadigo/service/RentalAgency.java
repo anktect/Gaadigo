@@ -4,11 +4,13 @@ import com.gaadigo.exceptions.InvalidInputException;
 import com.gaadigo.exceptions.VehicleNotAvailableException;
 import com.gaadigo.model.Bike;
 import com.gaadigo.model.Customer;
+import com.gaadigo.model.MembershipTier;
 import com.gaadigo.model.Rental;
+import com.gaadigo.model.Truck;
 import com.gaadigo.model.Vehicle;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -23,7 +25,7 @@ public class RentalAgency {
 
     private final String name;
     private final List<Vehicle> vehicles = new ArrayList<>();
-    private final Map<String, Customer> customers = new HashMap<>();
+    private final Map<String, Customer> customers = new LinkedHashMap<>();   // keeps sign-up order
     private final List<Rental> rentals = new ArrayList<>();
 
     public RentalAgency(String name) {
@@ -73,7 +75,7 @@ public class RentalAgency {
 
     /**
      * Finds a vehicle and makes sure it is free to rent.
-     * Throws the custom checked exception if it is already rented.
+     * Throws the custom checked exception if it is already rented or in maintenance.
      */
     public Vehicle findAvailableVehicle(String vehicleId)
             throws InvalidInputException, VehicleNotAvailableException {
@@ -82,6 +84,24 @@ public class RentalAgency {
             throw new VehicleNotAvailableException("Vehicle " + vehicle.getId() + " ("
                     + vehicle.getName() + ") is already rented. Please choose another vehicle.");
         }
+        if (vehicle.isInMaintenance()) {
+            throw new VehicleNotAvailableException("Vehicle " + vehicle.getId() + " ("
+                    + vehicle.getName() + ") is in maintenance. Please choose another vehicle.");
+        }
+        return vehicle;
+    }
+
+    /**
+     * Sends a vehicle to maintenance (true) or brings it back (false).
+     * A rented vehicle cannot go to maintenance until it is returned.
+     */
+    public Vehicle setMaintenance(String vehicleId, boolean inMaintenance) throws InvalidInputException {
+        Vehicle vehicle = findVehicle(vehicleId);
+        if (inMaintenance && !vehicle.isAvailable()) {
+            throw new InvalidInputException("Vehicle " + vehicle.getId()
+                    + " is rented right now. It can go to maintenance after it is returned.");
+        }
+        vehicle.setInMaintenance(inMaintenance);
         return vehicle;
     }
 
@@ -139,6 +159,9 @@ public class RentalAgency {
             throw new InvalidInputException("Km cannot be negative");
         }
         Rental rental = findActiveRental(vehicleId);
+        if (!Truck.TYPE.equals(rental.getVehicle().getType())) {
+            kmDriven = 0;   // only trucks are charged per km
+        }
         rental.closeRental(daysUsed, kmDriven);
         rental.getVehicle().setAvailable(true);
         rental.getCustomer().recordCompletedRental();
@@ -150,11 +173,102 @@ public class RentalAgency {
         return new ArrayList<>(vehicles);
     }
 
-    // Only vehicles that are not rented right now.
+    /**
+     * Price calculator: works out the full bill for a possible rental WITHOUT renting anything.
+     * The preview Rental is not stored, the vehicle stays as it is and no invoice number is used.
+     */
+    public Rental previewBill(String customerId, String vehicleId, int daysBooked, int daysUsed,
+                              int kmDriven, boolean insuranceOpted, boolean helmetOpted)
+            throws InvalidInputException {
+        if (daysBooked <= 0 || daysUsed <= 0) {
+            throw new InvalidInputException("Days booked and days used must be greater than 0");
+        }
+        if (kmDriven < 0) {
+            throw new InvalidInputException("Km cannot be negative");
+        }
+        Customer customer = findCustomer(customerId);
+        Vehicle vehicle = findVehicle(vehicleId);
+        boolean helmet = helmetOpted && Bike.TYPE.equals(vehicle.getType());
+        if (!Truck.TYPE.equals(vehicle.getType())) {
+            kmDriven = 0;   // only trucks are charged per km
+        }
+        Rental preview = new Rental(customer, vehicle, daysBooked, insuranceOpted, helmet);
+        preview.calculateBill(daysUsed, kmDriven);
+        return preview;
+    }
+
+    // Finds a returned rental by its invoice ID such as "INV-1001".
+    public Rental findRentalByInvoice(String invoiceId) throws InvalidInputException {
+        for (int i = 0; i < rentals.size(); i++) {
+            Rental rental = rentals.get(i);
+            if (rental.isReturned() && rental.getInvoiceId().equalsIgnoreCase(invoiceId.trim())) {
+                return rental;
+            }
+        }
+        throw new InvalidInputException("No invoice with ID '" + invoiceId + "'");
+    }
+
+    // All rentals, active and returned (a copy).
+    public List<Rental> getAllRentals() {
+        return new ArrayList<>(rentals);
+    }
+
+    // Number of vehicles of one type ("CAR", "BIKE" or "TRUCK").
+    public int countVehiclesOfType(String type) {
+        return searchByType(type).size();
+    }
+
+    // Number of vehicles that are in maintenance right now.
+    public int countInMaintenance() {
+        int count = 0;
+        for (int i = 0; i < vehicles.size(); i++) {
+            if (vehicles.get(i).isInMaintenance()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    // Number of rentals (active and returned) of one vehicle type.
+    public int countRentalsOfType(String type) {
+        int count = 0;
+        for (int i = 0; i < rentals.size(); i++) {
+            if (rentals.get(i).getVehicle().getType().equalsIgnoreCase(type)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    // Revenue (with GST) from returned rentals of one vehicle type.
+    public double getRevenueOfType(String type) {
+        double total = 0;
+        for (int i = 0; i < rentals.size(); i++) {
+            Rental rental = rentals.get(i);
+            if (rental.isReturned() && rental.getVehicle().getType().equalsIgnoreCase(type)) {
+                total = total + rental.getTotalAmount();
+            }
+        }
+        return total;
+    }
+
+    // Number of customers in one membership tier.
+    public int countCustomersInTier(MembershipTier tier) {
+        int count = 0;
+        List<Customer> all = getAllCustomers();
+        for (int i = 0; i < all.size(); i++) {
+            if (all.get(i).getTier() == tier) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    // Vehicles that can be rented right now (not rented and not in maintenance).
     public List<Vehicle> getAvailableVehicles() {
         List<Vehicle> result = new ArrayList<>();
         for (int i = 0; i < vehicles.size(); i++) {
-            if (vehicles.get(i).isAvailable()) {
+            if (vehicles.get(i).isReadyToRent()) {
                 result.add(vehicles.get(i));
             }
         }

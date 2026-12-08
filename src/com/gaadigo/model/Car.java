@@ -83,6 +83,12 @@ public class Car extends Vehicle implements Insurable {
         return false;
     }
 
+    // OOP: overrides the abstract getDetails() from Vehicle.
+    @Override
+    public String getDetails() {
+        return seats + " seats, " + fuelType;
+    }
+
     public int getSeats() {
         return seats;
     }

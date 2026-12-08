@@ -100,6 +100,12 @@ public class Truck extends Vehicle implements Insurable, Trackable {
         return FAKE_GPS_LOCATION;
     }
 
+    // OOP: overrides the abstract getDetails() from Vehicle; includes the GPS location (Trackable).
+    @Override
+    public String getDetails() {
+        return capacityTonnes + " tonnes, GPS: " + getGpsLocation();
+    }
+
     public double getCapacityTonnes() {
         return capacityTonnes;
     }
